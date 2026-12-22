@@ -84,6 +84,7 @@ della seconda esecuzione sono una configurazione provata, non una soglia.
 ## Avvio rapido
 
 ```bash
+git clone https://github.com/ulissesflores/noisy-tv-instrumentation.git && cd noisy-tv-instrumentation
 pip install -r code/requirements.txt pytest
 python make_provenance.py --verify   # controlla prima il sigillo versionato
 python run_all.py                    # ricalcola, testa, risigilla, verifica

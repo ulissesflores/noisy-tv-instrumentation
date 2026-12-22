@@ -84,6 +84,7 @@ dimensions of the second run are a configuration that was tested, not a threshol
 ## Quick start
 
 ```bash
+git clone https://github.com/ulissesflores/noisy-tv-instrumentation.git && cd noisy-tv-instrumentation
 pip install -r code/requirements.txt pytest
 python make_provenance.py --verify   # check the committed seal first
 python run_all.py                    # recompute, test, reseal, verify

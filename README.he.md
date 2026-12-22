@@ -81,6 +81,7 @@
 ## התחלה מהירה
 
 ```bash
+git clone https://github.com/ulissesflores/noisy-tv-instrumentation.git && cd noisy-tv-instrumentation
 pip install -r code/requirements.txt pytest
 python make_provenance.py --verify   # בדקו קודם את החותם שבגרסה
 python run_all.py                    # מחשב מחדש, בודק, חותם מחדש ומאמת

@@ -30,7 +30,7 @@ ruff check code tests scripts run_all.py make_provenance.py
 
 ## Reglas
 
-1. **Cada número publicado se verifica mediante una prueba.** Si un número cambia, cambia la prueba y explica el motivo en el pull request.
+1. **Cada número publicado se verifica mediante una prueba.** Si un número cambia, cambia la prueba y explica el motivo en el pull request. Una funcionalidad nueva (un script, una verificación, un módulo) llega con una prueba en `tests/`, añadida en el mismo pull request; el CI ejecuta la suite en cada pull request.
 2. **Nunca edites un archivo congelado.** Congelados: `data/`, `output/`, `requirements.lock`. Publica cualquier corrección en una fe de erratas con fecha o en una nueva versión, sin modificar el original.
 3. **Comprueba el sello antes y después de tu cambio** con `python make_provenance.py --verify`. Archivos bajo el sello: 10, registrados en `output/provenance.json`. Bajo el sello: `data/`. Congelados solo por esta regla, así que un cambio ahí no haría fallar la comprobación: `output/` (archivos sellados: 1 de 5), `requirements.lock` (archivos sellados: 0 de 1); `.github/` y los archivos de la comunidad quedan fuera de él; si un archivo sellado debe cambiar, dilo en el pull request, porque exige un sello nuevo y una versión nueva.
 4. **Ningún dato privado.** Ninguna ruta personal, token ni correo electrónico privado; la única excepción son los metadatos públicos del autor.
