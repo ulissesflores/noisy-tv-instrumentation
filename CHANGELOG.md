@@ -40,5 +40,5 @@ staging iterations are folded in here).
 
 - License: MIT -> dual **Apache-2.0** (code) + **CC BY 4.0** (content), matching
   the lab's published standard; added `NOTICE` and `LICENSES/`.
-- `CLAUDE.md` (local agent instructions) moved out of the public tree via
-  `.gitignore`; `Makefile` removed in favor of `run_all.py`.
+- Local working notes moved out of the public tree via `.gitignore`; `Makefile` removed in
+  favor of `run_all.py`.

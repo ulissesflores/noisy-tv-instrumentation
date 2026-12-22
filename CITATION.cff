@@ -13,7 +13,6 @@ abstract: >-
 authors:
   - family-names: Flores
     given-names: Carlos Ulisses
-    email: c.ulisses@gmail.com
     orcid: "https://orcid.org/0000-0002-6034-7765"
     website: "https://ulissesflores.com"
     affiliation: "Codex Hash Research Laboratory (CTO & Chief Researcher); American Global Tech University (MSc AI candidate)"
