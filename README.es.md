@@ -5,7 +5,7 @@
   <img alt="noisy-tv-instrumentation: con 32 dimensiones, el ruido de una similitud coseno (0,177) es mayor que las señales que ordena (0,108, 0,100)." src="assets/brand/banner-es-light.svg" width="100%">
 </picture>
 
-**El ruido entre vectores sin relación cae como 1/sqrt(d). Con 32 dimensiones vale 0,177, más que las dos señales de ordenación de la memoria de un agente; leído como error de un sigma, hace que un disparador de curiosidad pague 0,58 de su máximo.**
+**El ruido entre vectores sin relación cae como 1/sqrt(d). Con 32 dimensiones vale 0,177, más que las dos señales de ordenación de la puntuación de memoria de un agente; leído como error de un sigma, hace que un disparador de curiosidad pague 0,58 de su máximo.**
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -21,7 +21,7 @@
 > [!IMPORTANT]
 > **Resultado.** En una simulación de vectores unitarios aleatorios independientes (semilla 0, 20.000 pares por
 > dimensión), la dispersión de la similitud coseno es **0,177 con 32 dimensiones** y **0,051 con 384**, la ley
-> `1/sqrt(d)`. Tomando como declaradas las dos señales de ordenación de la memoria de un agente privado (**0,108** por un
+> `1/sqrt(d)`. Tomando como declaradas las dos señales de ordenación de la puntuación de memoria de un agente privado (**0,108** por un
 > día de decaimiento, **0,100** por un punto de importancia), el ruido de 32 dimensiones es mayor que las dos. Leído como
 > error de un sigma en la estimación de cobertura de un disparador de curiosidad tipo Goldilocks, produce una brecha de
 > 0,177 y **0,58 de la intensidad máxima** para un agente al que no le queda nada por aprender. Ese último número es un
@@ -33,10 +33,10 @@
 </picture>
 
 Repositorio compañero, verificado por ejecución, del artículo
-[*Noisy-TV en agentes LLM*](https://ulissesflores.com/artigos/noisy-tv-agentes) (en portugués; Ulisses Flores, 2026).
+[*Noisy-TV em agentes LLM*](https://ulissesflores.com/artigos/noisy-tv-agentes) (en portugués; Ulisses Flores, 2026).
 El artículo científico que surgió de él tiene su propio paquete de replicación,
-[`noisy-tv-measurement-channel`](https://github.com/ulissesflores/noisy-tv-measurement-channel), con el harness de sala
-limpia, el preregistro, la auditoría de ocho sistemas de memoria de agentes en uso y la herramienta de calibración. Este
+[`noisy-tv-measurement-channel`](https://github.com/ulissesflores/noisy-tv-measurement-channel), con el entorno de pruebas
+independiente, el prerregistro, la auditoría de ocho sistemas de memoria de agentes en uso y la herramienta de calibración. Este
 repositorio conserva el primer cálculo: el piso de ruido, la ley de escala y el escenario de un sigma.
 
 ## Cómo leer estos números
@@ -46,7 +46,7 @@ Cuatro cosas que las imágenes no dicen por sí solas:
 | Número | Qué es | Qué no es |
 |---|---|---|
 | 0,177 y 0,051 | La desviación típica del coseno entre vectores unitarios aleatorios **independientes** (un modelo nulo), calculada aquí por `code/noise_floor.py` | Error de medición repetida. Un embedder determinista devuelve el mismo coseno cada vez que codifica el mismo texto; el repositorio nunca mide el mismo par dos veces |
-| 0,58 | El disparador `4*g*(1-g)` aplicado a una brecha **igualada a un sigma** (`code/gap_intensity.py`: `gap = 1 - (1 - sigma)`) | Una intensidad observada. Con un error gaussiano de media cero y 0,177, la intensidad **media** es de cerca de 0,22, el disparador no paga nada la mitad de las veces y llega a 0,58 o más en cerca del 16% (forma cerrada, comprobada en [`assets/brand/test_brand_numbers.py`](assets/brand/test_brand_numbers.py)) |
+| 0,58 | El disparador `4*g*(1-g)` aplicado a una brecha **igualada a un sigma** (`code/gap_intensity.py`: `gap = 1 - (1 - sigma)`) | Una intensidad observada. Con un error gaussiano de media cero y desviación típica de 0,177, la intensidad **media** es de cerca de 0,22, el disparador no paga nada la mitad de las veces y llega a 0,58 o más en aproximadamente el 16 % de los casos (forma cerrada, comprobada en [`assets/brand/test_brand_numbers.py`](assets/brand/test_brand_numbers.py)) |
 | 0,108 y 0,100 | Señales de ordenación de un sistema de memoria privado, **declaradas** en [`data/measurements.json`](data/measurements.json) con fecha de verificación | Reejecutables aquí: el código, la fórmula de puntuación y las muestras de calibración no se publican; que una dispersión de coseno de 0,177 esté en la misma escala que esas puntuaciones no lo establece este repositorio |
 | `1/sqrt(d)` | Exacto para vectores unitarios isótropos independientes | Ley para todo embedder. Los embeddings reales de texto son anisótropos y pueden tener mayor dispersión; si un embedder concreto la tiene es una cuestión empírica que este repositorio no responde |
 
@@ -76,9 +76,9 @@ segunda ejecución son una configuración probada, no un umbral.
 |---|---|
 | Números principales | `0,177` (d=32) · `0,051` (d=384) · cruce d=86 y d=100 · escenario de un sigma `0,58`, media bajo error gaussiano cerca de `0,22` |
 | Reproducibilidad | determinista en la precisión publicada (semilla 0, tres decimales); un punto de entrada, `run_all.py` |
-| Pruebas | 12 en `tests/` (valores reproducidos, ley de escala, determinismo, código frente a dato) y 5 en `assets/brand/` (los números dibujados aquí) |
+| Pruebas | 12 en `tests/` (valores reproducidos, ley de escala, determinismo, comprobación del código frente a los datos) y 5 en `assets/brand/` (los números dibujados aquí) |
 | Integridad | un `chain_hash` sobre 10 archivos ([`output/hash-chain.md`](output/hash-chain.md)); vea "Integridad" para lo que deja fuera |
-| Preregistro | predicciones y umbral en borrador, [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md); el propio borrador dice que aún no es vinculante |
+| Prerregistro | predicciones y criterio de decisión en borrador, [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md); el propio borrador dice que aún no es vinculante |
 | Estado | v1.0.0, archivada en Zenodo, DOI de concepto [10.5281/zenodo.21764607](https://doi.org/10.5281/zenodo.21764607) |
 
 ## Inicio rápido
@@ -126,7 +126,7 @@ concuerda consigo mismo.
   dispersión entre textos sin relación sea el error de una ejecución a otra de cualquier embedder; que 0,58 sea una
   intensidad típica o esperada; que algún framework de agentes publicado esté roto. El barrido de literatura muestra un
   patrón usado sin tratamiento de ruido en la búsqueda que cubrió, que es la brecha que aborda el artículo.
-- **Congelado, no reejecutable:** las mediciones in situ del sistema privado, el barrido de literatura y la temperatura
+- **Congelados, no reejecutables:** las mediciones in situ del sistema privado, el barrido de literatura y la temperatura
   de muestreo (0,8). Vea el contrato de los dos sellos en [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Límites conocidos
@@ -137,8 +137,8 @@ concuerda consigo mismo.
 | La brecha fantasma se fija en un sigma por construcción | 0,58 es un ejemplo de sensibilidad, no un comportamiento medido; la media es de cerca de 0,22 |
 | Las dos señales de ordenación y el 0,177 y 0,050 del sistema privado son declarados | El orden "ruido por encima de la señal" depende de que ambos estén en la misma escala, lo que aquí no se muestra |
 | La ley de escala exige isotropía | Un embedder cuyos vectores viven en un subespacio de pocas dimensiones tiene mayor dispersión que `1/sqrt(d)` |
-| Las pruebas fijan los valores reproducidos, el orden de las dos señales y el determinismo | **No** afirman los valores declarados 0,108, 0,100, 0,050 ni la temperatura: cambiarlos deja la suite en verde |
-| El preregistro es un borrador | Su propio texto dice que las predicciones se vuelven vinculantes al sellarse en la primera versión etiquetada y el registro de enmiendas aún dice "aún no vinculante"; no se especifican tamaños de muestra ni tolerancias |
+| Las pruebas de `tests/` fijan los valores reproducidos, el orden de las dos señales y el determinismo | No comprueban los valores declarados. Las pruebas de `assets/brand/` atan 0,108 y 0,100 a las imágenes, pero el valor ONNX privado 0,050 y la temperatura 0,8 no se comprueban en ningún sitio: cambiarlos deja la suite en verde |
+| El prerregistro es un borrador | Su propio texto dice que las predicciones se vuelven vinculantes al sellarse en la primera versión etiquetada y el registro de enmiendas aún dice "aún no vinculante"; no se especifican tamaños de muestra ni tolerancias |
 | Entorno | Registrado con Python 3.14.6 y numpy 2.4.6 ([`requirements.lock`](requirements.lock)); la garantía es repetibilidad a tres decimales, no igualdad bit a bit entre plataformas |
 
 ## Integridad
@@ -163,7 +163,7 @@ run_all.py            replicación de entrada única: resultados -> pruebas -> p
 make_provenance.py    construye y verifica la cadena SHA-256 (output/hash-chain.md)
 code/                 noise_floor.py, gap_intensity.py, requirements.txt
 data/                 measurements.json (números declarados), PREREGISTRATION.md (borrador)
-tests/                12 pruebas: números publicados, ley de escala, determinismo, código frente a dato
+tests/                12 pruebas: números publicados, ley de escala, determinismo, comprobación del código frente a los datos
 scripts/              make_figures.py (figuras como código, una afirmación cada una)
 assets/               banner, tarjetas y gráfico del README (assets/brand) y grabaciones (assets/demo), hechos por código
 output/               results.json, hash-chain.md, provenance.json, figures/

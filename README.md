@@ -137,7 +137,7 @@ itself.
 | The ghost gap is set to one sigma by construction | 0.58 is a sensitivity example, not a measured behaviour; the average is about 0.22 |
 | The two ranking signals and the 0.177 and 0.050 of the private system are declared | The ordering "noise above signal" depends on both being on the same scale, which is not shown here |
 | The scaling law needs isotropy | An embedder whose vectors live in a low-dimensional subspace has a larger spread than `1/sqrt(d)` |
-| Tests lock the reproduced values, the ordering of the two signals and determinism | They do **not** assert the declared values 0.108, 0.100, 0.050 or the temperature: changing them leaves the suite green |
+| Tests in `tests/` lock the reproduced values, the ordering of the two signals and determinism | They do not assert the declared values. The tests of `assets/brand/` tie 0.108 and 0.100 to the pictures, but the private ONNX value 0.050 and the temperature 0.8 are asserted nowhere: changing them leaves the suite green |
 | The pre-registration is a draft | Its own text says the predictions become binding when sealed in the first tagged release and its amendment log still says "not yet binding"; sample sizes and tolerances are not specified |
 | Environment | Recorded with Python 3.14.6 and numpy 2.4.6 ([`requirements.lock`](requirements.lock)); the guarantee is repeatability at three decimals, not bitwise equality across platforms |
 

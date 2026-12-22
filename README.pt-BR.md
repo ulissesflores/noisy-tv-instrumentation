@@ -5,7 +5,7 @@
   <img alt="noisy-tv-instrumentation: com 32 dimensões, o ruído de uma similaridade de cosseno (0,177) é maior que os sinais que ela ordena (0,108, 0,100)." src="assets/brand/banner-pt-BR-light.svg" width="100%">
 </picture>
 
-**O ruído entre vetores sem relação cai como 1/sqrt(d). Com 32 dimensões ele vale 0,177, maior que os dois sinais de ordenação da memória de um agente; lido como erro de um sigma, faz um gatilho de curiosidade pagar 0,58 do máximo.**
+**O ruído entre vetores sem relação cai como 1/sqrt(d). Com 32 dimensões ele vale 0,177, maior que os dois sinais de ordenação da pontuação de memória de um agente; lido como erro de um sigma, faz um gatilho de curiosidade pagar 0,58 do máximo.**
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -21,7 +21,7 @@
 > [!IMPORTANT]
 > **Resultado.** Numa simulação de vetores unitários aleatórios independentes (semente 0, 20.000 pares por dimensão), a
 > dispersão da similaridade de cosseno é **0,177 com 32 dimensões** e **0,051 com 384**, a lei `1/sqrt(d)`. Tomando como
-> declarados os dois sinais de ordenação da memória de um agente privado (**0,108** para um dia de decaimento, **0,100**
+> declarados os dois sinais de ordenação da pontuação de memória de um agente privado (**0,108** para um dia de decaimento, **0,100**
 > para um ponto de importância), o ruído de 32 dimensões é maior que os dois. Lido como erro de um sigma na estimativa
 > de cobertura de um gatilho de curiosidade do tipo Goldilocks, produz uma lacuna de 0,177 e **0,58 da intensidade
 > máxima** para um agente que não tem mais nada a aprender. Esse último número é um cenário condicional, não uma
@@ -35,8 +35,8 @@
 Repositório-companheiro, verificado por execução, do artigo
 [*Noisy-TV em agentes LLM*](https://ulissesflores.com/artigos/noisy-tv-agentes) (Ulisses Flores, 2026). O artigo
 científico que nasceu dele tem pacote de replicação próprio,
-[`noisy-tv-measurement-channel`](https://github.com/ulissesflores/noisy-tv-measurement-channel), com o harness de sala
-limpa, o pré-registro, a auditoria de oito sistemas de memória de agentes em uso e a ferramenta de calibração. Este
+[`noisy-tv-measurement-channel`](https://github.com/ulissesflores/noisy-tv-measurement-channel), com o ambiente de teste
+independente, o pré-registro, a auditoria de oito sistemas de memória de agentes em uso e a ferramenta de calibração. Este
 repositório guarda o primeiro cálculo: o piso de ruído, a lei de escala e o cenário de um sigma.
 
 ## Como ler estes números
@@ -46,9 +46,9 @@ Quatro coisas que as imagens não dizem sozinhas:
 | Número | O que é | O que não é |
 |---|---|---|
 | 0,177 e 0,051 | O desvio-padrão do cosseno entre vetores unitários aleatórios **independentes** (um modelo nulo), calculado aqui por `code/noise_floor.py` | Erro de medição repetida. Um embedder determinístico devolve o mesmo cosseno toda vez que codifica o mesmo texto; o repositório nunca mede o mesmo par duas vezes |
-| 0,58 | O gatilho `4*g*(1-g)` aplicado a uma lacuna **igualada a um sigma** (`code/gap_intensity.py`: `gap = 1 - (1 - sigma)`) | Uma intensidade observada. Com erro gaussiano de média zero e 0,177, a intensidade **média** é cerca de 0,22, o gatilho não paga nada em metade das vezes e chega a 0,58 ou mais em cerca de 16% delas (forma fechada, conferida em [`assets/brand/test_brand_numbers.py`](assets/brand/test_brand_numbers.py)) |
+| 0,58 | O gatilho `4*g*(1-g)` aplicado a uma lacuna **igualada a um sigma** (`code/gap_intensity.py`: `gap = 1 - (1 - sigma)`) | Uma intensidade observada. Com erro gaussiano de média zero e desvio-padrão de 0,177, a intensidade **média** é cerca de 0,22, o gatilho não paga nada em metade das vezes e chega a 0,58 ou mais em cerca de 16% delas (forma fechada, conferida em [`assets/brand/test_brand_numbers.py`](assets/brand/test_brand_numbers.py)) |
 | 0,108 e 0,100 | Sinais de ordenação de um sistema de memória privado, **declarados** em [`data/measurements.json`](data/measurements.json) com data de verificação | Reexecutáveis aqui: o código, a fórmula de pontuação e as amostras de calibração não são publicados; que uma dispersão de cosseno de 0,177 esteja na mesma escala dessas pontuações não é estabelecido por este repositório |
-| `1/sqrt(d)` | Exato para vetores unitários isotrópicos independentes | Lei para todo embedder. Embeddings reais de texto são anisotrópicos e podem ter dispersão maior; se um embedder específico tem é uma questão empírica que este repositório não responde |
+| `1/sqrt(d)` | Exato para vetores unitários isotrópicos independentes | Lei para todo embedder. Embeddings reais de texto são anisotrópicos e podem ter dispersão maior; saber se um embedder específico tem essa dispersão maior é uma questão empírica que este repositório não responde |
 
 O cruzamento com o sinal mais forte é d=86 (`1/sqrt(d) = 0,108`); com o segundo sinal, d=100. As 384 dimensões da
 segunda execução são uma configuração testada, não um limiar.
@@ -58,7 +58,7 @@ segunda execução são uma configuração testada, não um limiar.
   <img alt="Piso de ruído contra os sinais que ele ordena: 0,177 com 32 dimensões, 0,108 e 0,100 para os dois sinais, 0,051 com 384 dimensões." src="assets/brand/chart-pt-BR-light.svg" width="100%">
 </picture>
 
-## O que isto contribui
+## Qual é a contribuição
 
 1. **Um modelo nulo computável** do piso de ruído da similaridade de cosseno (a escala `1/sqrt(d)`) e de como um gatilho
    Goldilocks responde a uma lacuna de um sigma, rederivado do zero a cada execução e travado por testes.
@@ -75,9 +75,9 @@ segunda execução são uma configuração testada, não um limiar.
 |---|---|
 | Números-manchete | `0,177` (d=32) · `0,051` (d=384) · cruzamento d=86 e d=100 · cenário de um sigma `0,58`, média sob erro gaussiano cerca de `0,22` |
 | Reprodutibilidade | determinística na precisão publicada (semente 0, três casas); um ponto de entrada, `run_all.py` |
-| Testes | 12 em `tests/` (valores reproduzidos, lei de escala, determinismo, código contra dado) e 5 em `assets/brand/` (os números desenhados aqui) |
+| Testes | 12 em `tests/` (valores reproduzidos, lei de escala, determinismo, verificação do código contra os dados) e 5 em `assets/brand/` (os números desenhados aqui) |
 | Integridade | um `chain_hash` sobre 10 arquivos ([`output/hash-chain.md`](output/hash-chain.md)); veja "Integridade" para o que ele deixa de fora |
-| Pré-registro | predições e portão em rascunho, [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md); o próprio rascunho diz que ainda não é vinculante |
+| Pré-registro | previsões e critério de decisão em rascunho, [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md); o próprio rascunho diz que ainda não é vinculante |
 | Estado | v1.0.0, arquivada no Zenodo, DOI de conceito [10.5281/zenodo.21764607](https://doi.org/10.5281/zenodo.21764607) |
 
 ## Início rápido
@@ -85,7 +85,7 @@ segunda execução são uma configuração testada, não um limiar.
 ```bash
 pip install -r code/requirements.txt pytest
 python make_provenance.py --verify   # confira primeiro o selo versionado
-python run_all.py                    # recalcula, testa, reseta o selo, verifica
+python run_all.py                    # recalcula, testa, refaz o selo, verifica
 ```
 
 ![Gravação de terminal: o selo é verificado, depois run_all.py recalcula os números, roda os testes e verifica de novo.](assets/demo/verify-light.gif)
@@ -125,7 +125,7 @@ consigo mesmo.
   entre textos sem relação seja o erro de uma execução para outra de qualquer embedder; que 0,58 seja uma intensidade
   típica ou esperada; que algum framework de agentes publicado esteja quebrado. A varredura de literatura mostra um
   padrão usado sem tratamento de ruído na busca que cobriu, que é a lacuna que o artigo aborda.
-- **Congelado, não reexecutável:** as medições in situ do sistema privado, a varredura de literatura e a temperatura de
+- **Congelados, não reexecutáveis:** as medições in situ do sistema privado, a varredura de literatura e a temperatura de
   amostragem (0,8). Veja o contrato dos dois selos em [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Limites conhecidos
@@ -136,7 +136,7 @@ consigo mesmo.
 | A lacuna-fantasma é fixada em um sigma por construção | 0,58 é um exemplo de sensibilidade, não um comportamento medido; a média é cerca de 0,22 |
 | Os dois sinais de ordenação e o 0,177 e 0,050 do sistema privado são declarados | A ordem "ruído acima do sinal" depende de os dois estarem na mesma escala, o que não é mostrado aqui |
 | A lei de escala exige isotropia | Um embedder cujos vetores vivem num subespaço de poucas dimensões tem dispersão maior que `1/sqrt(d)` |
-| Os testes travam os valores reproduzidos, a ordem dos dois sinais e o determinismo | **Não** afirmam os valores declarados 0,108, 0,100, 0,050 nem a temperatura: mudá-los deixa a suíte verde |
+| Os testes de `tests/` travam os valores reproduzidos, a ordem dos dois sinais e o determinismo | Não verificam os valores declarados. Os testes de `assets/brand/` amarram 0,108 e 0,100 às imagens, mas o valor ONNX privado 0,050 e a temperatura 0,8 não são verificados em lugar nenhum: mudá-los deixa a suíte verde |
 | O pré-registro é um rascunho | O próprio texto diz que as predições se tornam vinculantes quando seladas na primeira versão marcada e o registro de emendas ainda diz "ainda não vinculante"; tamanhos de amostra e tolerâncias não são especificados |
 | Ambiente | Registrado com Python 3.14.6 e numpy 2.4.6 ([`requirements.lock`](requirements.lock)); a garantia é repetibilidade em três casas, não igualdade bit a bit entre plataformas |
 
@@ -162,7 +162,7 @@ run_all.py            replicação de entrada única: resultados -> testes -> pr
 make_provenance.py    constrói e verifica a cadeia SHA-256 (output/hash-chain.md)
 code/                 noise_floor.py, gap_intensity.py, requirements.txt
 data/                 measurements.json (números declarados), PREREGISTRATION.md (rascunho)
-tests/                12 testes: números publicados, lei de escala, determinismo, código contra dado
+tests/                12 testes: números publicados, lei de escala, determinismo, verificação do código contra os dados
 scripts/              make_figures.py (figuras como código, uma afirmação cada)
 assets/               banner, cartões e gráfico do README (assets/brand) e gravações (assets/demo), feitos por código
 output/               results.json, hash-chain.md, provenance.json, figures/

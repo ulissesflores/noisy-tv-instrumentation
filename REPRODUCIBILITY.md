@@ -12,8 +12,9 @@ walkthrough only and point back here.
 - **Reproduced numbers are test assertions:** the noise floors, the ghost-gap scenario and
   the ordering of the two ranking signals are asserted in `tests/`; if the code and
   `data/measurements.json` drift apart on those, CI breaks. The declared values of the
-  private system (0.108, 0.100, 0.050, the sampling temperature) are **not** asserted
-  individually: they are declarations, sealed but not tested.
+  private system are declarations, sealed but not asserted by `tests/`: the tests of
+  `assets/brand/` tie 0.108 and 0.100 to the README pictures, while 0.050 and the sampling
+  temperature (0.8) are asserted nowhere.
 - **Repeatability is at the published precision** (three decimals), recorded with the
   environment in `requirements.lock` (Python 3.14.6, numpy 2.4.6); bitwise equality across
   platforms and dependency versions is not guaranteed.
