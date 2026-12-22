@@ -15,6 +15,7 @@
 ![dati e docs: CC BY 4.0](https://img.shields.io/badge/dati%20e%20docs-CC--BY--4.0-0f766e)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
 ![catena SHA-256 sigillata](https://img.shields.io/badge/sigillo-catena_SHA--256-0f766e)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18545/badge)](https://www.bestpractices.dev/projects/18545)
 
 </div>
 
