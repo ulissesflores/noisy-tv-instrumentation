@@ -19,6 +19,9 @@
 
 </div>
 
+> [!NOTE]
+> **Errata, 2026-12-22.** Le frasi della 1.0.0 pubblicata che dicevano più di quanto il codice sostenga ("scenario più benigno", "rumore di misura", "ogni numero è un'asserzione di test") sono corrette qui; nessun numero cambia. Vedi [`ERRATA.md`](ERRATA.md).
+
 > [!IMPORTANT]
 > **Risultato.** In una simulazione di vettori unitari casuali indipendenti (seme 0, 20.000 coppie per dimensione), la
 > dispersione della similarità coseno è **0,177 con 32 dimensioni** e **0,051 con 384**, la legge `1/sqrt(d)`. Prendendo
