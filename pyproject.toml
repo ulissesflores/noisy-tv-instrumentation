@@ -43,5 +43,5 @@ fail-under = 100
 verbose = 2
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "assets/brand"]
 addopts = "-q"

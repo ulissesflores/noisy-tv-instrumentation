@@ -1,0 +1,9 @@
+{
+  "floor32": 0.177,
+  "floor384": 0.051,
+  "decay": 0.108,
+  "importance": 0.1,
+  "intensity": 0.58,
+  "crossing": 86,
+  "pairs": 20000
+}

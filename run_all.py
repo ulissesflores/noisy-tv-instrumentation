@@ -65,7 +65,8 @@ def main() -> int:
     if build.returncode != 0:
         return build.returncode
     check = subprocess.run([sys.executable, "make_provenance.py", "--verify"], cwd=ROOT)
-    print("[3/3] provenance chain built and verified")
+    if check.returncode == 0:
+        print("[3/3] provenance chain built and verified")
     return check.returncode
 
 
