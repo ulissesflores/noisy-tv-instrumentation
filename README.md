@@ -19,6 +19,9 @@
 
 </div>
 
+> [!NOTE]
+> **Errata, 2026-12-22.** Wording of the published 1.0.0 that said more than the code supports (the "most benign scenario", "measurement noise", "every number is a test assertion") is corrected here; no number changes. See [`ERRATA.md`](ERRATA.md).
+
 > [!IMPORTANT]
 > **Result.** In a simulation of independent random unit vectors (seed 0, 20,000 pairs per dimension) the spread of the
 > cosine similarity is **0.177 at 32 dimensions** and **0.051 at 384**, the `1/sqrt(d)` law. Taking the two ranking

@@ -28,3 +28,8 @@ the paper is reframed — or amputated if the mitigated case is the norm.
 ## Amendments
 
 - 2026-08-02 — initial draft (pre-release; not yet binding).
+- 2026-12-22 — reading note (the predictions above are not edited). P2's `~0.58` is the
+  response of the trigger to a gap set equal to one sigma by construction; under a zero-mean
+  Gaussian coverage error of 0.177 the average intensity is about 0.22 and the trigger pays
+  nothing half of the time. The `0.20` bound for `d=384` (one sigma of 0.051 gives 0.194) gets a test only now. The "ghost gap" is a response to an injected error, and `1/sqrt(d)`
+  describes independent isotropic vectors, not repeated observations of one quantity.

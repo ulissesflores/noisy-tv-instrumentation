@@ -19,6 +19,9 @@
 
 </div>
 
+> [!NOTE]
+> **Fe de erratas, 2026-12-22.** Las frases de la 1.0.0 publicada que decían más de lo que el código sostiene ("escenario más benigno", "ruido de medición", "cada número es una aserción de prueba") se corrigen aquí; ningún número cambia. Véase [`ERRATA.md`](ERRATA.md).
+
 > [!IMPORTANT]
 > **Resultado.** En una simulación de vectores unitarios aleatorios independientes (semilla 0, 20.000 pares por
 > dimensión), la dispersión de la similitud coseno es **0,177 con 32 dimensiones** y **0,051 con 384**, la ley

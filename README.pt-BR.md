@@ -19,6 +19,9 @@
 
 </div>
 
+> [!NOTE]
+> **Errata, 2026-12-22.** Frases da 1.0.0 publicada que diziam mais do que o código sustenta ("cenário mais benigno", "ruído de medição", "todo número é asserção de teste") estão corrigidas aqui; nenhum número muda. Veja [`ERRATA.md`](ERRATA.md).
+
 > [!IMPORTANT]
 > **Resultado.** Numa simulação de vetores unitários aleatórios independentes (semente 0, 20.000 pares por dimensão), a
 > dispersão da similaridade de cosseno é **0,177 com 32 dimensões** e **0,051 com 384**, a lei `1/sqrt(d)`. Tomando como
