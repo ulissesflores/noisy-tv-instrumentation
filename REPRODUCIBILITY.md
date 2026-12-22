@@ -9,8 +9,14 @@ walkthrough only and point back here.
 
 - **Bit-for-bit determinism:** every measurement uses `numpy.random.default_rng` with a
   fixed seed (`SEED = 0`). `tests/test_determinism.py` enforces it.
-- **Published number = test assertion:** every value the article cites exists as an assert
-  in `tests/` — if the code and `data/measurements.json` ever drift apart, CI breaks.
+- **Reproduced numbers are test assertions:** the noise floors, the ghost-gap scenario and
+  the ordering of the two ranking signals are asserted in `tests/`; if the code and
+  `data/measurements.json` drift apart on those, CI breaks. The declared values of the
+  private system (0.108, 0.100, 0.050, the sampling temperature) are **not** asserted
+  individually: they are declarations, sealed but not tested.
+- **Repeatability is at the published precision** (three decimals), recorded with the
+  environment in `requirements.lock` (Python 3.14.6, numpy 2.4.6); bitwise equality across
+  platforms and dependency versions is not guaranteed.
 
 Two seals, deliberately distinct (the "two seals" pattern):
 
@@ -26,10 +32,17 @@ Two seals, deliberately distinct (the "two seals" pattern):
 ## Track 1 — light (seconds)
 
 ```bash
-pip install -r code/requirements.txt
+pip install -r code/requirements.txt pytest
+python make_provenance.py --verify   # check the committed seal first
 python run_all.py
 # [1/3] results.json written ... [2/3] test suite green ... [3/3] provenance verified
 ```
+
+`run_all.py` **rebuilds** the seal before it verifies it, so a rebuilt seal always agrees with
+itself: the check against the committed seal is `make_provenance.py --verify`, run first (CI
+does the same). The seal covers 10 files (the two modules and the requirements of `code/`,
+the four tests, `data/measurements.json`, `data/PREREGISTRATION.md`, `output/results.json`),
+not the replication driver, the verifier, the figures script or the documentation.
 
 `run_all.py` rewrites the informational header of `output/hash-chain.md` (`Generated:`,
 `Python:`), so `git status` reporting that file as modified after a run is **expected**: those
