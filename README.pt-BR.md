@@ -83,6 +83,7 @@ segunda execução são uma configuração testada, não um limiar.
 ## Início rápido
 
 ```bash
+git clone https://github.com/ulissesflores/noisy-tv-instrumentation.git && cd noisy-tv-instrumentation
 pip install -r code/requirements.txt pytest
 python make_provenance.py --verify   # confira primeiro o selo versionado
 python run_all.py                    # recalcula, testa, refaz o selo, verifica

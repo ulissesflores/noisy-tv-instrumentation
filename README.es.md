@@ -84,6 +84,7 @@ segunda ejecución son una configuración probada, no un umbral.
 ## Inicio rápido
 
 ```bash
+git clone https://github.com/ulissesflores/noisy-tv-instrumentation.git && cd noisy-tv-instrumentation
 pip install -r code/requirements.txt pytest
 python make_provenance.py --verify   # compruebe primero el sello versionado
 python run_all.py                    # recalcula, prueba, vuelve a sellar y verifica
