@@ -59,7 +59,14 @@ def main() -> int:
     results = compute_results()
     out = ROOT / "output"
     out.mkdir(exist_ok=True)
-    (out / "results.json").write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")
+    text = json.dumps(results, indent=2, sort_keys=True) + "\n"
+    stored = out / "results.json"
+    if stored.exists() and stored.read_text() != text and "--reseal" not in sys.argv:
+        print(
+            "recomputed results.json differs from the sealed one: inspect, then run with --reseal"
+        )
+        return 1
+    stored.write_text(text)
     print(f"[1/3] results.json written: {results['noise_floor']} / {results['ghost_gap']}")
 
     tests = subprocess.run([sys.executable, "-m", "pytest", "-q"], cwd=ROOT)

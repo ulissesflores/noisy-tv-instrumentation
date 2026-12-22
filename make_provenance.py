@@ -114,6 +114,10 @@ def verify() -> int:
         return 1
     stored = json.loads(stored_path.read_text())
     current = build_manifest()
+    concat = "".join(f"{name}:{digest}\n" for name, digest in sorted(stored["files"].items()))
+    if hashlib.sha256(concat.encode()).hexdigest() != stored["chain_hash"]:
+        print("FAIL: the stored file map does not match the stored chain_hash")
+        return 1
     if stored["chain_hash"] == current["chain_hash"]:
         print(f"OK: chain_hash verified ({current['chain_hash'][:16]}…)")
         return 0

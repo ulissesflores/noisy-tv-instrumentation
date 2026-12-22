@@ -58,31 +58,41 @@ def ghost_gap_expected(sigma: float = SIGMA_D32, threshold: float = 0.58) -> dic
     """Average intensity and odds when the coverage error is zero-mean Gaussian.
 
     Only a downward error creates a gap (``g = sigma * Z`` with ``Z`` standard normal);
-    an upward error gives ``g <= 0`` and zero intensity.
+    an upward error gives ``g <= 0`` and zero intensity, and so does ``g > 1``.
 
     Parameters
     ----------
     sigma : float, optional
-        Standard deviation of the coverage error.
+        Standard deviation of the coverage error, greater than zero.
     threshold : float, optional
-        Intensity whose probability of being reached or exceeded is reported.
+        Intensity in ``(0, 1]`` whose probability of being reached or exceeded is reported.
 
     Returns
     -------
     dict of str to float
         ``mean`` (expected intensity), ``p_zero`` (probability the trigger pays nothing)
         and ``p_at_least`` (probability the intensity is at least ``threshold``).
+
+    Raises
+    ------
+    ValueError
+        If ``sigma`` is not positive or ``threshold`` is outside ``(0, 1]``.
     """
+    if sigma <= 0.0 or not 0.0 < threshold <= 1.0:
+        raise ValueError("sigma must be positive and threshold in (0, 1]")
     normal = NormalDist()
-    tail = 1.0 - normal.cdf(1.0 / sigma)  # P(g > 1), the second zero region (about 1e-8)
-    mean = 4.0 * sigma * normal.pdf(0.0) - 2.0 * sigma**2
-    # the clamp to zero above g = 1 changes the mean by less than 1e-6 at sigma = 0.177
+    upper = 1.0 / sigma  # g = 1 in standard units
+    mass = normal.cdf(upper) - 0.5  # P(0 < g < 1)
+    # E[4 g (1 - g)] over 0 < g < 1 with g = sigma Z: E[Z; 0<Z<b] = phi(0) - phi(b),
+    # E[Z^2; 0<Z<b] = mass - b phi(b)
+    first = normal.pdf(0.0) - normal.pdf(upper)
+    second = mass - upper * normal.pdf(upper)
     low = (1.0 - math.sqrt(1.0 - threshold)) / 2.0
     high = 1.0 - low
     return {
-        "mean": mean,
-        "p_zero": normal.cdf(0.0) + tail,
-        "p_at_least": (1.0 - normal.cdf(low / sigma)) - (1.0 - normal.cdf(high / sigma)),
+        "mean": 4.0 * sigma * first - 4.0 * sigma**2 * second,
+        "p_zero": 1.0 - mass,
+        "p_at_least": normal.cdf(high / sigma) - normal.cdf(low / sigma),
     }
 
 

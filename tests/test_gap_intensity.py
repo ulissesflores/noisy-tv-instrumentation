@@ -43,6 +43,19 @@ def test_ghost_gap_is_a_one_sigma_example_not_a_typical_intensity():
     assert expected["mean"] < 0.58 / 2
 
 
+def test_ghost_gap_expected_handles_large_sigma_and_rejects_bad_input():
+    """The closed form stays a probability model for any sigma (truncated above g = 1)."""
+    wide = ghost_gap_expected(sigma=1.0, threshold=1.0)
+    assert 0.0 <= wide["mean"] <= 1.0
+    assert 0.0 <= wide["p_at_least"] <= 1.0 - wide["p_zero"]
+    for bad in ({"sigma": 0.0}, {"threshold": 0.0}, {"threshold": 1.5}):
+        try:
+            ghost_gap_expected(**bad)
+        except ValueError:
+            continue
+        raise AssertionError(bad)
+
+
 def test_registered_p2_bound_at_d384():
     """Prediction P2: raising the embedder to d=384 drops the one-sigma intensity below 0.20."""
     assert gap_intensity(0.051) < 0.20
