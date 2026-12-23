@@ -19,9 +19,6 @@
 
 </div>
 
-> [!NOTE]
-> **Errata, 2026-12-22.** Frases da 1.0.0 publicada que diziam mais do que o código sustenta ("cenário mais benigno", "ruído de medição", "todo número é asserção de teste") estão corrigidas aqui; nenhum número muda. Veja [`ERRATA.md`](ERRATA.md).
-
 > [!IMPORTANT]
 > **Resultado.** Numa simulação de vetores unitários aleatórios independentes (semente 0, 20.000 pares por dimensão), a
 > dispersão da similaridade de cosseno é **0,177 com 32 dimensões** e **0,051 com 384**, a lei `1/sqrt(d)`. Tomando como
@@ -215,3 +212,7 @@ leu, cite o DOI da versão correspondente, listado no registro do Zenodo. Metada
 Burda et al. 2018 (arXiv:1808.04355, o experimento noisy-TV) · Mavor-Parker et al., ICML 2022 (arXiv:2102.04399) ·
 Oudeyer & Kaplan 2007 (doi:10.3389/neuro.12.006.2007) · Schmidhuber 2008 (arXiv:0709.0674). Mapa completo:
 [`BIBLIOGRAPHY.md`](BIBLIOGRAPHY.md).
+
+## Nota de correção
+
+**2026-12-22.** Foram corrigidas frases da 1.0.0 publicada que diziam mais do que o código sustenta ("cenário mais benigno", "ruído de medição", "todo número é asserção de teste"). Nenhum número muda. Veja [`ERRATA.md`](ERRATA.md).

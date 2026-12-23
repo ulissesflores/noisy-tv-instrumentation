@@ -19,9 +19,6 @@
 
 </div>
 
-> [!NOTE]
-> **Errata, 2026-12-22.** Wording of the published 1.0.0 that said more than the code supports (the "most benign scenario", "measurement noise", "every number is a test assertion") is corrected here; no number changes. See [`ERRATA.md`](ERRATA.md).
-
 > [!IMPORTANT]
 > **Result.** In a simulation of independent random unit vectors (seed 0, 20,000 pairs per dimension) the spread of the
 > cosine similarity is **0.177 at 32 dimensions** and **0.051 at 384**, the `1/sqrt(d)` law. Taking the two ranking
@@ -215,3 +212,7 @@ cite the version DOI of that release instead, listed on the Zenodo record. Machi
 Burda et al. 2018 (arXiv:1808.04355, the noisy-TV experiment) · Mavor-Parker et al., ICML 2022 (arXiv:2102.04399) ·
 Oudeyer & Kaplan 2007 (doi:10.3389/neuro.12.006.2007) · Schmidhuber 2008 (arXiv:0709.0674). Full map:
 [`BIBLIOGRAPHY.md`](BIBLIOGRAPHY.md).
+
+## Correction note
+
+**2026-12-22.** Wording of the published 1.0.0 that said more than the code supports ("most benign scenario", "measurement noise", "every number is a test assertion") was corrected. No number changes. See [`ERRATA.md`](ERRATA.md).
