@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
-  <img alt="noisy-tv-instrumentation: at 32 dimensions the noise of a cosine similarity (0.177) is larger than the signals it ranks (0.108, 0.100)." src="assets/brand/banner-en-light.svg" width="100%">
+  <img alt="noisy-tv-instrumentation: at 32 dimensions the spread of the cosine of random vectors (0.177) exceeds two declared ranking signals (0.108, 0.100)." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
-**The noise between unrelated vectors falls as 1/sqrt(d). At 32 dimensions it is 0.177, larger than the two ranking signals of an agent's memory score; as a one-sigma read it makes a curiosity trigger pay 0.58 of its maximum.**
+**For independent isotropic random unit vectors, the spread of the cosine similarity is 1/sqrt(d): 0.177 at 32 dimensions, more than the two ranking signals declared for one agent's memory score.**
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -20,21 +20,19 @@
 </div>
 
 > [!IMPORTANT]
-> **Result.** In a simulation of independent random unit vectors (seed 0, 20,000 pairs per dimension) the spread of the
-> cosine similarity is **0.177 at 32 dimensions** and **0.051 at 384**, the `1/sqrt(d)` law. Taking the two ranking
-> signals of a private agent's memory score as declared (**0.108** for one day of decay, **0.100** for one point of
-> importance), the 32-dimension noise is larger than both. Read as a one-sigma error in the coverage estimate of a
-> Goldilocks curiosity trigger, it yields a gap of 0.177 and **0.58 of the maximum intensity** for an agent that has
-> nothing left to learn. That last number is a conditional scenario, not an observation: see "How to read these
-> numbers" before quoting it.
+> **Result.** In a simulation of independent isotropic random unit vectors, the spread of the cosine similarity at 32 dimensions is
+> **0.177**. The strongest ranking signal declared for the memory score of a private agent is **0.108**, which is smaller;
+> whether the two are on the same scale is not shown here. If a curiosity trigger read a one-sigma
+> error at 32 dimensions as a gap in its coverage, it would pay **0.58** of its maximum with nothing left to learn. That is a conditional scenario,
+> not an observation: see "How to read these numbers".
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="0.177, noise floor of a cosine similarity at 32 dimensions; 0.108, the strongest signal it has to beat; 0.58 of 1.0, curiosity fabricated by noise alone in the one-sigma scenario; d=86, dimension at which the noise floor falls to the level of that signal." src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="0.177, noise floor of a cosine similarity at 32 dimensions; 0.108, the strongest declared signal; 0.58 of 1.0, trigger intensity for a gap set to one sigma; d≈86, dimension at which the noise floor falls to the level of that signal." src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 Execution-verified companion of the article
-[*Noisy-TV em agentes LLM*](https://ulissesflores.com/artigos/noisy-tv-agentes) (in Portuguese; Ulisses Flores, 2026).
+[*Noisy-TV in LLM agents*](https://ulissesflores.com/en/artigos/noisy-tv-agentes) (Ulisses Flores, 2026).
 The paper that grew out of it has its own replication package,
 [`noisy-tv-measurement-channel`](https://github.com/ulissesflores/noisy-tv-measurement-channel), with the clean-room
 harness, the pre-registration, the audit of eight deployed agent-memory systems and the calibration tool. This
@@ -46,28 +44,27 @@ Four things the pictures do not say by themselves:
 
 | Number | What it is | What it is not |
 |---|---|---|
-| 0.177 and 0.051 | The standard deviation of the cosine between **independent** random unit vectors (a null model), computed here by `code/noise_floor.py` | Repeated-measurement error. A deterministic embedder gives the same cosine every time it embeds the same text; the repository never measures the same pair twice |
-| 0.58 | The trigger `4*g*(1-g)` applied to a gap that is **set equal to one sigma** (`code/gap_intensity.py`: `gap = 1 - (1 - sigma)`) | An observed intensity. With a zero-mean Gaussian error of 0.177 the **average** intensity is about 0.22, the trigger pays nothing half of the time and reaches 0.58 or more about 16% of the time (closed form, checked in [`assets/brand/test_brand_numbers.py`](assets/brand/test_brand_numbers.py)) |
+| 0.177 and 0.051 | The standard deviation of the cosine between **independent** random unit vectors (a null model), computed here by `code/noise_floor.py` | Repeated-measurement error. A deterministic embedder gives the same cosine every time it embeds the same text; no embedder is measured repeatedly here |
+| 0.58 | The trigger `4*g*(1-g)` applied to a gap that is **set equal to one sigma** (`code/gap_intensity.py`: `gap = 1 - (1 - sigma)`) | An observed intensity. With a zero-mean Gaussian error of standard deviation 0.177 the **average** intensity is about 0.22; the trigger pays nothing half of the time and reaches 0.58 or more about 16% of the time (closed form in [`code/gap_intensity.py`](code/gap_intensity.py), checked in [`tests/test_gap_intensity.py`](tests/test_gap_intensity.py)) |
 | 0.108 and 0.100 | Ranking signals of a private memory system, **declared** in [`data/measurements.json`](data/measurements.json) with a verification date | Re-runnable here: the code, the scoring formula and the calibration samples are not published, so whether a 0.177 cosine spread is on the same scale as these scores is not established by this repository |
 | `1/sqrt(d)` | Exact for independent isotropic unit vectors | A law for every embedder. Real text embeddings are anisotropic and can have a larger spread; whether a given embedder does is an empirical question this repository does not answer |
 
-The crossing with the strongest signal is d=86 (`1/sqrt(d) = 0.108`); with the second signal it is d=100. The 384
+The crossing with the strongest signal is d≈86 (`1/sqrt(86)` rounds to 0.108); with the second signal it is d=100. The 384
 dimensions of the second run are a configuration that was tested, not a threshold.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-en-dark.svg">
-  <img alt="Noise floor against the signals it ranks: 0.177 at 32 dimensions, 0.108 and 0.100 for the two ranking signals, 0.051 at 384 dimensions." src="assets/brand/chart-en-light.svg" width="100%">
+  <img alt="Noise floor against two declared ranking signals: 0.177 at 32 dimensions, 0.108 and 0.100 for the two ranking signals, 0.051 at 384 dimensions." src="assets/brand/chart-en-light.svg" width="100%">
 </picture>
 
 ## What this contributes
 
 1. **A computable null model** of the noise floor of cosine similarity (the `1/sqrt(d)` scaling) and of how a
    Goldilocks trigger responds to a one-sigma gap, re-derived from scratch on every run and pinned by tests.
-2. **A declared calibration** of one real memory-ranking system, with the number, its method, its source and its
-   verification date ([`data/measurements.json`](data/measurements.json)). It is evidence by declaration, not by
+2. **A declared calibration** of one real memory-ranking system, with the values, their units, source and verification date; the scoring formula is not published ([`data/measurements.json`](data/measurements.json)). It is evidence by declaration, not by
    re-execution.
-3. **A bridge bibliography** between two literatures that, in a dated search (2026-08-01, not reproducible bit for
-   bit), did not cite each other: classic noisy-TV (reinforcement learning) and the instrumentation of LLM-agent
+3. **A bridge bibliography** between two literatures, from a dated search (2026-08-01, not reproducible bit for
+   bit): classic noisy-TV (reinforcement learning) and the instrumentation of LLM-agent
    intrinsic motivation ([`BIBLIOGRAPHY.md`](BIBLIOGRAPHY.md)). The audit of eight deployed systems belongs to
    `noisy-tv-measurement-channel`.
 
@@ -75,12 +72,12 @@ dimensions of the second run are a configuration that was tested, not a threshol
 
 | Question | Answer |
 |---|---|
-| Headline numbers | `0.177` (d=32) · `0.051` (d=384) · crossing d=86 and d=100 · one-sigma scenario `0.58`, average under Gaussian error about `0.22` |
+| Headline numbers | `0.177` (d=32) · `0.051` (d=384) · crossing d≈86 and d=100 · one-sigma scenario `0.58`, average under Gaussian error about `0.22` |
 | Reproducibility | deterministic at the published precision (seed 0, three decimals); one entry point, `run_all.py` |
-| Tests | 12 in `tests/` (reproduced values, scaling law, determinism, code against data) and 5 in `assets/brand/` (the numbers drawn here) |
+| Tests | 16 in `tests/` (reproduced values, scaling law, determinism, code against data) and 6 in `assets/brand/` (the numbers drawn here) |
 | Integrity | one `chain_hash` over 10 files ([`output/hash-chain.md`](output/hash-chain.md)); see "Integrity" for what it leaves out |
-| Pre-registration | draft predictions and a gate, [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md); the draft itself says it is not yet binding |
-| Status | v1.0.0, archived on Zenodo, concept DOI [10.5281/zenodo.21764607](https://doi.org/10.5281/zenodo.21764607) |
+| Pre-registration | predictions and a decision rule, [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md); included in the current seal, still marked DRAFT |
+| Status | latest archived version v1.0.0, concept DOI [10.5281/zenodo.21764607](https://doi.org/10.5281/zenodo.21764607); this tree also carries later corrections ([`ERRATA.md`](ERRATA.md)), so cite its commit for the exact files |
 
 ## Quick start
 
@@ -93,7 +90,7 @@ python run_all.py                    # recompute, test, reseal, verify
 
 ![Terminal recording: the seal is verified, then run_all.py recomputes the numbers, runs the tests and verifies again.](assets/demo/verify-light.gif)
 
-Expected output of the second command:
+Lines to look for in the output of `run_all.py`:
 
 ```text
 [1/3] results.json written: {'d32': 0.177, 'd384': 0.051} / {'sigma_input': 0.177, 'gap': 0.177, 'intensity': 0.58}
@@ -101,8 +98,8 @@ Expected output of the second command:
 [3/3] provenance chain built and verified
 ```
 
-`run_all.py` **rebuilds** the seal before it verifies it, so run `--verify` first: a rebuilt seal always agrees with
-itself.
+`run_all.py` checks the stored seal first and stops if a sealed file or a result changed; only then does it test, reseal
+and verify again. After an intended change, run it with `--reseal`.
 
 ## Results (seed 0, 20,000 pairs per dimension)
 
@@ -138,10 +135,10 @@ itself.
 | The computed spread is between independent vectors, not repeated observations of one quantity | The 0.177 is a null-model spread; it becomes measurement error only if an embedder is itself noisy, which a deterministic one is not |
 | The ghost gap is set to one sigma by construction | 0.58 is a sensitivity example, not a measured behaviour; the average is about 0.22 |
 | The two ranking signals and the 0.177 and 0.050 of the private system are declared | The ordering "noise above signal" depends on both being on the same scale, which is not shown here |
-| The scaling law needs isotropy | An embedder whose vectors live in a low-dimensional subspace has a larger spread than `1/sqrt(d)` |
-| Tests in `tests/` lock the reproduced values, the ordering of the two signals and determinism | They do not assert the declared values. The tests of `assets/brand/` tie 0.108 and 0.100 to the pictures, but the private ONNX value 0.050 and the temperature 0.8 are asserted nowhere: changing them leaves the suite green |
-| The pre-registration is a draft | Its own text says the predictions become binding when sealed in the first tagged release and its amendment log still says "not yet binding"; sample sizes and tolerances are not specified |
-| Environment | Recorded with Python 3.14.6 and numpy 2.4.6 ([`requirements.lock`](requirements.lock)); the guarantee is repeatability at three decimals, not bitwise equality across platforms |
+| The scaling law assumes isotropy | Vectors isotropic within a subspace of k dimensions have spread `1/sqrt(k)`, larger than `1/sqrt(d)`; for other anisotropic vectors the spread can differ in either direction |
+| The tests pin the declared values | They catch an accidental change of 0.108, 0.100, 0.050 or the temperature 0.8; they cannot reproduce the private calibration behind them. The tests of `assets/brand/` compare the pictures with their generator |
+| The pre-registration is still marked DRAFT | Its text makes the predictions binding once sealed in the first tagged release, but the file itself was never relabelled; sample sizes and tolerances are not specified |
+| Environment | The current seal was generated with Python 3.13.9 ([`output/hash-chain.md`](output/hash-chain.md)); [`requirements.lock`](requirements.lock) is the August freeze (numpy 2.4.6). The guarantee is repeatability at three decimals, not bitwise equality across platforms |
 
 ## Integrity
 
@@ -165,7 +162,7 @@ run_all.py            single-entry replication: results -> tests -> provenance
 make_provenance.py    build and verify the SHA-256 chain (output/hash-chain.md)
 code/                 noise_floor.py, gap_intensity.py, requirements.txt
 data/                 measurements.json (declared numbers), PREREGISTRATION.md (draft)
-tests/                12 tests: published numbers, scaling law, determinism, code against data
+tests/                16 tests: published numbers, scaling law, determinism, code against data
 scripts/              make_figures.py (figures as code, claim-mapped)
 assets/               README banner, cards, chart (assets/brand) and recordings (assets/demo), made by code
 output/               results.json, hash-chain.md, provenance.json, figures/
@@ -184,7 +181,8 @@ vulnerabilities privately) · code under [Apache-2.0](LICENSE), data, figures an
 
 **Carlos Ulisses Flores**, Codex Hash Research Laboratory
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com) ·
+[Page of this repository](https://ulissesflores.com/en/repositorios/noisy-tv-instrumentation)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](http://lattes.cnpq.br/6905246706890561)
 
 ## Citation
@@ -192,7 +190,7 @@ vulnerabilities privately) · code under [Apache-2.0](LICENSE), data, figures an
 ```bibtex
 @software{flores_noisy_tv_instrumentation_2026,
   author    = {Flores, Carlos Ulisses},
-  title     = {{The Noisy TV in the Instrument: measurement-noise capture
+  title     = {{noisy-tv-instrumentation: measurement-noise capture
                in the intrinsic-motivation instrumentation of LLM agents}},
   year      = {2026},
   publisher = {Zenodo},

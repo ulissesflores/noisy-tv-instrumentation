@@ -12,7 +12,7 @@ Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
 Human-readable summary: https://creativecommons.org/licenses/by/4.0/
 
 Attribution:
-  Carlos Ulisses Flores, "O limiar importa mais que o modelo: dominância do ponto
-  de operação na detecção de fraude em cartões: um estudo de caso confirmatório e
-  auditável no benchmark ULB/Worldline", Codex Hash Research Laboratory (2026).
+  Carlos Ulisses Flores, "noisy-tv-instrumentation: measurement-noise capture in
+  the intrinsic-motivation instrumentation of LLM agents", Codex Hash Research
+  Laboratory (2026). DOI: https://doi.org/10.5281/zenodo.21764607
   ORCID: https://orcid.org/0000-0002-6034-7765

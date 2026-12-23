@@ -101,6 +101,14 @@ def wrap(s: str, width: int) -> list[str]:
     return lines + [cur]
 
 
+def fit(s: str, width: int, most: int) -> list[str]:
+    """Wrap ``s`` and refuse a text that needs more than ``most`` lines, instead of cutting it."""
+    lines = wrap(s, width)
+    if len(lines) > most:
+        raise ValueError(f"{len(lines)} lines, at most {most}: {s}")
+    return lines
+
+
 def text(x, y, s, fill, size, weight=400, anchor="start", rtl=False, mono=False) -> str:
     """Return an SVG text element; ``anchor`` is visual (``start`` = left edge, also in RTL)."""
     d = ' direction="rtl" unicode-bidi="plaintext"' if rtl else ""
@@ -198,7 +206,7 @@ def banner(spec: dict, lang: str, theme: str, facts: dict) -> str:
             rtl,
         )
     )
-    for k, line in enumerate(wrap(tag, 78 if not rtl else 66)):
+    for k, line in enumerate(fit(tag, 78 if not rtl else 66, 2)):
         body.append(text(ax, 212 + k * 30, line, c["ink"], 22, 400, side, rtl))
     body.append(text(ax, 276, T["chips"], c["mute"], 16, 400, side, rtl))
     return svg(w, h, f"{spec['repo']}: {tag}", body)
@@ -225,7 +233,7 @@ def cards(spec: dict, lang: str, theme: str, facts: dict) -> str:
         fill = c.get(spec["cards"][i].get("tone", "ink"), c["ink"])
         size = 50 if len(shown[i]) <= 8 else 38
         body.append(text(cx, 90, shown[i], fill, size, 700, anchor))
-        for k, line in enumerate(wrap(T["cards"][i], 30 if not rtl else 26)[:4]):
+        for k, line in enumerate(fit(T["cards"][i], 30 if not rtl else 26, 3)):
             body.append(text(cx, 124 + k * 21, line, c["ink"], 15, 400, anchor, rtl))
     alt = "; ".join(f"{n} {lbl}" for n, lbl in zip(shown, T["cards"], strict=True))
     return svg(w, h, alt, body)
@@ -355,67 +363,67 @@ SPEC = {
     "text": {
         "en": dict(
             title="The Noisy TV in the Instrument",
-            tag="At 32 dimensions the noise of a cosine similarity ({floor}) is larger than the signals it ranks ({s1}, {s2}).",
+            tag="At 32 dimensions the spread of the cosine of random vectors ({floor}) exceeds two declared ranking signals ({s1}, {s2}).",
             chips="instrumentation of LLM-agent curiosity  ·  seed 0, 20,000 random pairs  ·  sealed SHA-256 chain",
             cards=[
-                "noise floor of a cosine similarity at 32 dimensions (standard deviation over random pairs)",
-                "the strongest signal it has to beat: one day of memory decay",
-                "of 1.0: curiosity fabricated by noise alone when nothing is left to learn",
+                "noise floor of a cosine similarity at 32 dimensions (random pairs)",
+                "the strongest declared signal: one day of memory decay",
+                "of 1.0: trigger intensity for a gap set to one sigma (a scenario)",
                 "dimension at which the noise floor falls to the level of that signal",
             ],
-            chart_title="Noise floor against the signals it ranks",
+            chart_title="Noise floor against two declared ranking signals",
             note="Noise from 20,000 random pairs per dimension (seed 0); signals from a frozen calibration, data/measurements.json.",
         ),
         "pt-BR": dict(
             title="A TV de ruído no instrumento",
-            tag="Com 32 dimensões, o ruído de uma similaridade de cosseno ({floor}) é maior que os sinais que ela ordena ({s1}, {s2}).",
+            tag="Com 32 dimensões, a dispersão do cosseno de vetores aleatórios ({floor}) supera dois sinais de ordenação declarados ({s1}, {s2}).",
             chips="instrumentação da curiosidade de agentes LLM  ·  semente 0, 20.000 pares aleatórios  ·  cadeia SHA-256 selada",
             cards=[
-                "piso de ruído de uma similaridade de cosseno com 32 dimensões (desvio-padrão de pares aleatórios)",
-                "o sinal mais forte que ele precisa superar: um dia de decaimento da memória",
-                "de 1,0: curiosidade fabricada só por ruído quando não resta nada a aprender",
+                "piso de ruído do cosseno com 32 dimensões (pares aleatórios)",
+                "o sinal declarado mais forte: um dia de decaimento da memória",
+                "de 1,0: intensidade do gatilho para lacuna de um sigma (cenário)",
                 "dimensão em que o piso de ruído cai ao nível desse sinal",
             ],
-            chart_title="Piso de ruído contra os sinais que ele ordena",
+            chart_title="Piso de ruído e dois sinais de ordenação declarados",
             note="Ruído de 20.000 pares aleatórios por dimensão (semente 0); sinais de uma calibração congelada, data/measurements.json.",
         ),
         "es": dict(
             title="La TV con ruido en el instrumento",
-            tag="Con 32 dimensiones, el ruido de una similitud coseno ({floor}) es mayor que las señales que ordena ({s1}, {s2}).",
+            tag="Con 32 dimensiones, la dispersión del coseno de vectores aleatorios ({floor}) supera dos señales de ordenación declaradas ({s1}, {s2}).",
             chips="instrumentación de la curiosidad de agentes LLM  ·  semilla 0, 20.000 pares aleatorios  ·  cadena SHA-256 sellada",
             cards=[
-                "piso de ruido de una similitud coseno con 32 dimensiones (desviación típica de pares aleatorios)",
-                "la señal más fuerte que debe superar: un día de decaimiento de la memoria",
-                "de 1,0: curiosidad fabricada solo por ruido cuando no queda nada por aprender",
+                "piso de ruido del coseno con 32 dimensiones (pares aleatorios)",
+                "la señal declarada más fuerte: un día de decaimiento de la memoria",
+                "de 1,0: intensidad del disparador para brecha de un sigma (escenario)",
                 "dimensión en la que el piso de ruido baja al nivel de esa señal",
             ],
-            chart_title="Piso de ruido frente a las señales que ordena",
+            chart_title="Piso de ruido y dos señales de ordenación declaradas",
             note="Ruido de 20.000 pares aleatorios por dimensión (semilla 0); señales de una calibración congelada, data/measurements.json.",
         ),
         "it": dict(
             title="La TV rumorosa nello strumento",
-            tag="Con 32 dimensioni, il rumore di una similarità coseno ({floor}) è maggiore dei segnali che ordina ({s1}, {s2}).",
+            tag="Con 32 dimensioni, la dispersione del coseno di vettori casuali ({floor}) supera due segnali di ordinamento dichiarati ({s1}, {s2}).",
             chips="strumentazione della curiosità degli agenti LLM  ·  seme 0, 20.000 coppie casuali  ·  catena SHA-256 sigillata",
             cards=[
-                "livello di rumore di fondo di una similarità coseno a 32 dimensioni (deviazione standard di coppie casuali)",
-                "il segnale più forte che deve superare: un giorno di decadimento della memoria",
-                "su 1,0: curiosità fabbricata dal solo rumore quando non resta nulla da imparare",
+                "rumore di fondo del coseno a 32 dimensioni (coppie casuali)",
+                "il segnale dichiarato più forte: un giorno di decadimento della memoria",
+                "su 1,0: intensità del trigger per un divario di un sigma (scenario)",
                 "dimensione in cui il rumore di fondo scende al livello di quel segnale",
             ],
-            chart_title="Rumore di fondo contro i segnali che ordina",
+            chart_title="Rumore di fondo e due segnali di ordinamento dichiarati",
             note="Rumore da 20.000 coppie casuali per dimensione (seme 0); segnali da una calibrazione congelata, data/measurements.json.",
         ),
         "he": dict(
             title="הטלוויזיה הרועשת בתוך המכשיר",
-            tag="ב-32 ממדים, הרעש של דמיון קוסינוס ({floor}) גדול מהאותות שהוא מדרג ({s1}, {s2}).",
+            tag="ב-32 ממדים, פיזור הקוסינוס של וקטורים אקראיים ({floor}) גדול משני אותות דירוג מוצהרים ({s1}, {s2}).",
             chips="מכשור הסקרנות של סוכני LLM  ·  זרע 0, 20,000 זוגות אקראיים  ·  שרשרת SHA-256 חתומה",
             cards=[
-                "רצפת הרעש של דמיון קוסינוס ב-32 ממדים (סטיית תקן של זוגות אקראיים)",
-                "האות החזק ביותר שהרעש צריך לעלות עליו: יום אחד של דעיכת זיכרון",
-                "מתוך 1.0: סקרנות שרעש בלבד מייצר כשאין מה ללמוד",
+                "רצפת הרעש של הקוסינוס ב-32 ממדים (זוגות אקראיים)",
+                "האות המוצהר החזק ביותר: יום אחד של דעיכת זיכרון",
+                "מתוך 1.0: עוצמת הטריגר לפער של סיגמא אחת (תרחיש)",
                 "הממד שבו רצפת הרעש יורדת לרמת האות הזה",
             ],
-            chart_title="רצפת הרעש מול האותות שהיא מדרגת",
+            chart_title="רצפת הרעש ושני אותות דירוג מוצהרים",
             note="רעש מ-20,000 זוגות אקראיים לכל ממד (זרע 0); אותות מכיול קפוא, data/measurements.json.",
         ),
     },

@@ -11,12 +11,12 @@ walkthrough only and point back here.
   fixed seed (`SEED = 0`). `tests/test_determinism.py` enforces it.
 - **Reproduced numbers are test assertions:** the noise floors, the ghost-gap scenario and
   the ordering of the two ranking signals are asserted in `tests/`; if the code and
-  `data/measurements.json` drift apart on those, CI breaks. The declared values of the
-  private system are declarations, sealed but not asserted by `tests/`: the tests of
-  `assets/brand/` tie 0.108 and 0.100 to the README pictures, while 0.050 and the sampling
-  temperature (0.8) are asserted nowhere.
+  `data/measurements.json` drift apart on those, CI breaks. The declared values of the private
+  system (0.108, 0.100, 0.050, temperature 0.8) are pinned by `tests/test_measurements.py`:
+  an accidental change fails, but the private calibration behind them is not reproduced.
 - **Repeatability is at the published precision** (three decimals), recorded with the
-  environment in `requirements.lock` (Python 3.14.6, numpy 2.4.6); bitwise equality across
+  August environment in `requirements.lock` (numpy 2.4.6; the Python of the current seal is
+  in `output/hash-chain.md`); bitwise equality across
   platforms and dependency versions is not guaranteed.
 
 Two seals, deliberately distinct (the "two seals" pattern):
@@ -39,9 +39,9 @@ python run_all.py
 # [1/3] results.json written ... [2/3] test suite green ... [3/3] provenance verified
 ```
 
-`run_all.py` **rebuilds** the seal before it verifies it, so a rebuilt seal always agrees with
-itself: the check against the committed seal is `make_provenance.py --verify`, run first (CI
-does the same). The seal covers 10 files (the two modules and the requirements of `code/`,
+`run_all.py` checks the stored seal first and stops if a sealed file or a recomputed result
+differs; then it tests, reseals and verifies again. After an intended change, run it with
+`--reseal`. CI also runs `make_provenance.py --verify` as a separate first step. The seal covers 10 files (the two modules and the requirements of `code/`,
 the four tests, `data/measurements.json`, `data/PREREGISTRATION.md`, `output/results.json`),
 not the replication driver, the verifier, the figures script or the documentation.
 
@@ -71,5 +71,5 @@ used for the sealed verification is frozen verbatim in `requirements.lock`
 
 The daimon measurements (seal 2 above) and the prior-art scan behind
 `BIBLIOGRAPHY.md` (executed 2026-08-01; searches are not reproducible bit-for-bit).
-Everything else is seal 1: delete `output/`, run `python run_all.py`, get the same
-numbers and the same `chain_hash` for the code+data set.
+The numerical results and the seal can be rebuilt: delete `output/`, run `python run_all.py --reseal` (without the
+flag it stops, because the stored seal is gone), get the same numbers and the same `chain_hash` for the code+data set.

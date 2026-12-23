@@ -1,11 +1,11 @@
-# Bibliography — the two literatures that do not cite each other
+# Bibliography: two literatures examined in a search of 2026-08-01
 
 Curated from a multilingual prior-art scan (EN/JA/FR/DE/PT, 2026-08-01, PRISMA-S spirit:
 native-language probes per tradition, full snowball over the 778 works citing Burda et al.
 and the 36 citing Mavor-Parker, integral reading of the three candidates that could have
-killed the thesis). Result: **no work formalizes measurement-noise capture in the
-intrinsic-motivation instrumentation of LLM agents** — zero-hit probes replicated in three
-independent cells. This scan is honest, not a proof of non-existence.
+killed the thesis). Result: **the scan found no work that formalizes measurement-noise capture in the
+intrinsic-motivation instrumentation of LLM agents** (zero hits in three independent
+cells). That is what one dated search returned, not a proof of non-existence.
 
 ## The classic noisy-TV line (RL)
 

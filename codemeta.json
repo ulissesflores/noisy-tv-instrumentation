@@ -2,7 +2,7 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "name": "noisy-tv-instrumentation",
-  "description": "Execution-verified companion for the article 'Noisy-TV em agentes LLM': minimal demonstrations of the cosine noise floor of embeddings (~1/sqrt(d)) and of the ghost-gap effect — a Goldilocks curiosity trigger paying 0.58 of maximum intensity for a gap fabricated entirely by measurement noise.",
+  "description": "Execution-verified companion for the article 'Noisy-TV em agentes LLM': minimal demonstrations of the cosine noise floor for independent isotropic random unit vectors (1/sqrt(d)) and of a one-sigma scenario (gap 0.177 at d=32) in which a Goldilocks curiosity trigger pays 0.58 of maximum intensity.",
   "codeRepository": "https://github.com/ulissesflores/noisy-tv-instrumentation",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "version": "1.0.0",
