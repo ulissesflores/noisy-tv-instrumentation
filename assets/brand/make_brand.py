@@ -101,6 +101,14 @@ def wrap(s: str, width: int) -> list[str]:
     return lines + [cur]
 
 
+def fit(s: str, width: int, most: int) -> list[str]:
+    """Wrap ``s`` and refuse a text that needs more than ``most`` lines, instead of cutting it."""
+    lines = wrap(s, width)
+    if len(lines) > most:
+        raise ValueError(f"{len(lines)} lines, at most {most}: {s}")
+    return lines
+
+
 def text(x, y, s, fill, size, weight=400, anchor="start", rtl=False, mono=False) -> str:
     """Return an SVG text element; ``anchor`` is visual (``start`` = left edge, also in RTL)."""
     d = ' direction="rtl" unicode-bidi="plaintext"' if rtl else ""
@@ -198,7 +206,7 @@ def banner(spec: dict, lang: str, theme: str, facts: dict) -> str:
             rtl,
         )
     )
-    for k, line in enumerate(wrap(tag, 78 if not rtl else 66)):
+    for k, line in enumerate(fit(tag, 78 if not rtl else 66, 2)):
         body.append(text(ax, 212 + k * 30, line, c["ink"], 22, 400, side, rtl))
     body.append(text(ax, 276, T["chips"], c["mute"], 16, 400, side, rtl))
     return svg(w, h, f"{spec['repo']}: {tag}", body)
@@ -225,7 +233,7 @@ def cards(spec: dict, lang: str, theme: str, facts: dict) -> str:
         fill = c.get(spec["cards"][i].get("tone", "ink"), c["ink"])
         size = 50 if len(shown[i]) <= 8 else 38
         body.append(text(cx, 90, shown[i], fill, size, 700, anchor))
-        for k, line in enumerate(wrap(T["cards"][i], 30 if not rtl else 26)[:4]):
+        for k, line in enumerate(fit(T["cards"][i], 30 if not rtl else 26, 3)):
             body.append(text(cx, 124 + k * 21, line, c["ink"], 15, 400, anchor, rtl))
     alt = "; ".join(f"{n} {lbl}" for n, lbl in zip(shown, T["cards"], strict=True))
     return svg(w, h, alt, body)
@@ -358,9 +366,9 @@ SPEC = {
             tag="At 32 dimensions the spread of the cosine of random vectors ({floor}) exceeds two declared ranking signals ({s1}, {s2}).",
             chips="instrumentation of LLM-agent curiosity  ·  seed 0, 20,000 random pairs  ·  sealed SHA-256 chain",
             cards=[
-                "noise floor of a cosine similarity at 32 dimensions (standard deviation over random pairs)",
+                "noise floor of a cosine similarity at 32 dimensions (random pairs)",
                 "the strongest declared signal: one day of memory decay",
-                "of 1.0: trigger intensity for a gap set to one sigma (a scenario, not a measurement)",
+                "of 1.0: trigger intensity for a gap set to one sigma (a scenario)",
                 "dimension at which the noise floor falls to the level of that signal",
             ],
             chart_title="Noise floor against two declared ranking signals",
@@ -371,9 +379,9 @@ SPEC = {
             tag="Com 32 dimensões, a dispersão do cosseno de vetores aleatórios ({floor}) supera dois sinais de ordenação declarados ({s1}, {s2}).",
             chips="instrumentação da curiosidade de agentes LLM  ·  semente 0, 20.000 pares aleatórios  ·  cadeia SHA-256 selada",
             cards=[
-                "piso de ruído de uma similaridade de cosseno com 32 dimensões (desvio-padrão de pares aleatórios)",
+                "piso de ruído do cosseno com 32 dimensões (pares aleatórios)",
                 "o sinal declarado mais forte: um dia de decaimento da memória",
-                "de 1,0: intensidade do gatilho para uma lacuna posta em um sigma (cenário, não medição)",
+                "de 1,0: intensidade do gatilho para lacuna de um sigma (cenário)",
                 "dimensão em que o piso de ruído cai ao nível desse sinal",
             ],
             chart_title="Piso de ruído e dois sinais de ordenação declarados",
@@ -384,9 +392,9 @@ SPEC = {
             tag="Con 32 dimensiones, la dispersión del coseno de vectores aleatorios ({floor}) supera dos señales de ordenación declaradas ({s1}, {s2}).",
             chips="instrumentación de la curiosidad de agentes LLM  ·  semilla 0, 20.000 pares aleatorios  ·  cadena SHA-256 sellada",
             cards=[
-                "piso de ruido de una similitud coseno con 32 dimensiones (desviación típica de pares aleatorios)",
+                "piso de ruido del coseno con 32 dimensiones (pares aleatorios)",
                 "la señal declarada más fuerte: un día de decaimiento de la memoria",
-                "de 1,0: intensidad del disparador para una brecha fijada en un sigma (escenario, no medición)",
+                "de 1,0: intensidad del disparador para brecha de un sigma (escenario)",
                 "dimensión en la que el piso de ruido baja al nivel de esa señal",
             ],
             chart_title="Piso de ruido y dos señales de ordenación declaradas",
@@ -397,9 +405,9 @@ SPEC = {
             tag="Con 32 dimensioni, la dispersione del coseno di vettori casuali ({floor}) supera due segnali di ordinamento dichiarati ({s1}, {s2}).",
             chips="strumentazione della curiosità degli agenti LLM  ·  seme 0, 20.000 coppie casuali  ·  catena SHA-256 sigillata",
             cards=[
-                "livello di rumore di fondo di una similarità coseno a 32 dimensioni (deviazione standard di coppie casuali)",
+                "rumore di fondo del coseno a 32 dimensioni (coppie casuali)",
                 "il segnale dichiarato più forte: un giorno di decadimento della memoria",
-                "su 1,0: intensità del trigger per un divario posto a un sigma (scenario, non misura)",
+                "su 1,0: intensità del trigger per un divario di un sigma (scenario)",
                 "dimensione in cui il rumore di fondo scende al livello di quel segnale",
             ],
             chart_title="Rumore di fondo e due segnali di ordinamento dichiarati",
@@ -410,9 +418,9 @@ SPEC = {
             tag="ב-32 ממדים, פיזור הקוסינוס של וקטורים אקראיים ({floor}) גדול משני אותות דירוג מוצהרים ({s1}, {s2}).",
             chips="מכשור הסקרנות של סוכני LLM  ·  זרע 0, 20,000 זוגות אקראיים  ·  שרשרת SHA-256 חתומה",
             cards=[
-                "רצפת הרעש של דמיון קוסינוס ב-32 ממדים (סטיית תקן של זוגות אקראיים)",
+                "רצפת הרעש של הקוסינוס ב-32 ממדים (זוגות אקראיים)",
                 "האות המוצהר החזק ביותר: יום אחד של דעיכת זיכרון",
-                "מתוך 1.0: עוצמת הטריגר עבור פער שנקבע לסיגמא אחת (תרחיש, לא מדידה)",
+                "מתוך 1.0: עוצמת הטריגר לפער של סיגמא אחת (תרחיש)",
                 "הממד שבו רצפת הרעש יורדת לרמת האות הזה",
             ],
             chart_title="רצפת הרעש ושני אותות דירוג מוצהרים",
