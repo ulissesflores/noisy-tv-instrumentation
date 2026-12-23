@@ -19,9 +19,6 @@
 
 </div>
 
-> [!NOTE]
-> **Fe de erratas, 2026-12-22.** Las frases de la 1.0.0 publicada que decían más de lo que el código sostiene ("escenario más benigno", "ruido de medición", "cada número es una aserción de prueba") se corrigen aquí; ningún número cambia. Véase [`ERRATA.md`](ERRATA.md).
-
 > [!IMPORTANT]
 > **Resultado.** En una simulación de vectores unitarios aleatorios independientes (semilla 0, 20.000 pares por
 > dimensión), la dispersión de la similitud coseno es **0,177 con 32 dimensiones** y **0,051 con 384**, la ley
@@ -216,3 +213,7 @@ leyó, cite el DOI de la versión correspondiente, listado en el registro de Zen
 Burda et al. 2018 (arXiv:1808.04355, el experimento noisy-TV) · Mavor-Parker et al., ICML 2022 (arXiv:2102.04399) ·
 Oudeyer & Kaplan 2007 (doi:10.3389/neuro.12.006.2007) · Schmidhuber 2008 (arXiv:0709.0674). Mapa completo:
 [`BIBLIOGRAPHY.md`](BIBLIOGRAPHY.md).
+
+## Nota de corrección
+
+**2026-12-22.** Se corrigieron frases de la 1.0.0 publicada que decían más de lo que el código sostiene ("escenario más benigno", "ruido de medición", "todo número es una aserción de prueba"). Ningún número cambia. Véase [`ERRATA.md`](ERRATA.md).

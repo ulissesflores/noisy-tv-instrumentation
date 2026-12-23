@@ -19,9 +19,6 @@
 
 </div>
 
-> [!NOTE]
-> **Errata, 2026-12-22.** Le frasi della 1.0.0 pubblicata che dicevano più di quanto il codice sostenga ("scenario più benigno", "rumore di misura", "ogni numero è un'asserzione di test") sono corrette qui; nessun numero cambia. Vedi [`ERRATA.md`](ERRATA.md).
-
 > [!IMPORTANT]
 > **Risultato.** In una simulazione di vettori unitari casuali indipendenti (seme 0, 20.000 coppie per dimensione), la
 > dispersione della similarità coseno è **0,177 con 32 dimensioni** e **0,051 con 384**, la legge `1/sqrt(d)`. Prendendo
@@ -216,3 +213,7 @@ hai letto, cita il DOI della versione corrispondente, elencato nel record di Zen
 Burda et al. 2018 (arXiv:1808.04355, l'esperimento noisy-TV) · Mavor-Parker et al., ICML 2022 (arXiv:2102.04399) ·
 Oudeyer & Kaplan 2007 (doi:10.3389/neuro.12.006.2007) · Schmidhuber 2008 (arXiv:0709.0674). Mappa completa:
 [`BIBLIOGRAPHY.md`](BIBLIOGRAPHY.md).
+
+## Nota di correzione
+
+**2026-12-22.** Sono state corrette frasi della 1.0.0 pubblicata che dicevano più di quanto il codice sostiene ("scenario più benigno", "rumore di misura", "ogni numero è un'asserzione di test"). Nessun numero cambia. Vedi [`ERRATA.md`](ERRATA.md).
