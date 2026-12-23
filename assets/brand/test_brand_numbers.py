@@ -72,6 +72,14 @@ def test_images_show_the_numbers() -> None:
                 assert make_brand.fmt(value, lang, 3) in chart
 
 
+def test_committed_images_match_the_generator(tmp_path: Path) -> None:
+    """Every committed SVG is byte-identical to what ``make_brand.py`` draws from the data."""
+    names = make_brand.write_all(make_brand.SPEC, tmp_path, make_brand.measure())
+    assert sorted(names) == sorted(p.name for p in HERE.glob("*.svg"))
+    for name in names:
+        assert (HERE / name).read_bytes() == (tmp_path / name).read_bytes(), name
+
+
 def test_average_intensity_under_gaussian_error() -> None:
     """The README quotes the average trigger response to a zero-mean Gaussian error of one sigma.
 
