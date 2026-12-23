@@ -71,5 +71,5 @@ used for the sealed verification is frozen verbatim in `requirements.lock`
 
 The daimon measurements (seal 2 above) and the prior-art scan behind
 `BIBLIOGRAPHY.md` (executed 2026-08-01; searches are not reproducible bit-for-bit).
-Everything else is seal 1: delete `output/`, run `python run_all.py --reseal` (without the
+The numerical results and the seal can be rebuilt: delete `output/`, run `python run_all.py --reseal` (without the
 flag it stops, because the stored seal is gone), get the same numbers and the same `chain_hash` for the code+data set.

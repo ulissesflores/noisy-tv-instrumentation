@@ -3,7 +3,7 @@ SPDX-License-Identifier: CC-BY-4.0
 SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 -->
 
-# 5. The pictures state the condition, and are compared with their generator
+# 5. The pictures state the condition and are compared with their generator
 
 - Status: accepted
 - Date: 2026-12-23

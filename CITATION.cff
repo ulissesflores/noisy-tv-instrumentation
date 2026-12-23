@@ -4,12 +4,12 @@ title: "noisy-tv-instrumentation: measurement-noise capture in the intrinsic-mot
 abstract: >-
   Companion repository for the article "Noisy-TV em agentes LLM" (Ulisses Flores, 2026).
   Minimal, execution-verified demonstrations of the cosine noise floor of embeddings
-  (sigma ~= 0.177 at d=32, ~= 0.051 at d=384, ~ 1/sqrt(d)) for independent random unit
-  vectors, and of a one-sigma scenario: a Goldilocks curiosity trigger (4*g*(1-g)) given a gap
-  set to that spread reads 0.58 of maximum intensity (a conditional scenario, not an
-  observation). Includes declared calibration values of a private autonomous agent and the bibliography
-  connecting two literatures — the classic noisy-TV line in RL and the LLM-agent
-  intrinsic-motivation instrumentation line, that did not cite each other in a dated search.
+  (sigma ~= 0.177 at d=32, ~= 0.051 at d=384, ~ 1/sqrt(d)) for independent isotropic random
+  unit vectors, and of a one-sigma scenario: a Goldilocks curiosity trigger (4*g*(1-g)) given a gap
+  of 0.177 (one sigma at d=32) reads 0.58 of maximum intensity (a conditional scenario, not an
+  observation). Includes declared calibration values of a private autonomous agent and a bibliography
+  connecting two literatures, the classic noisy-TV line in RL and the LLM-agent
+  intrinsic-motivation instrumentation line, both examined in a search of 2026-08-01.
 authors:
   - family-names: Flores
     given-names: Carlos Ulisses

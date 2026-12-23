@@ -5,7 +5,7 @@
   <img alt="noisy-tv-instrumentation: con 32 dimensiones, la dispersión del coseno de vectores aleatorios (0,177) supera dos señales de ordenación declaradas (0,108, 0,100)." src="assets/brand/banner-es-light.svg" width="100%">
 </picture>
 
-**Para vectores unitarios aleatorios independientes, la dispersión de la similitud coseno es 1/sqrt(d): 0,177 con 32 dimensiones, más que las dos señales de ordenación declaradas para la puntuación de memoria de un agente.**
+**Para vectores unitarios aleatorios isótropos e independientes, la dispersión de la similitud coseno es 1/sqrt(d): 0,177 con 32 dimensiones, más que las dos señales de ordenación declaradas para la puntuación de memoria de un agente.**
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -20,10 +20,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Resultado.** En una simulación de vectores unitarios aleatorios independientes, la dispersión de la similitud coseno con
+> **Resultado.** En una simulación de vectores unitarios aleatorios isótropos e independientes, la dispersión de la similitud coseno con
 > 32 dimensiones es **0,177**. La señal de ordenación más fuerte declarada para la puntuación de memoria de un agente
 > privado es **0,108**, que es menor; que ambas estén en la misma escala no se muestra aquí. Si un disparador de curiosidad
-> leyera un error de un sigma de ese tamaño como brecha en la cobertura, pagaría **0,58** de su máximo sin nada más que
+> leyera un error de un sigma con 32 dimensiones como brecha en la cobertura, pagaría **0,58** de su máximo sin nada más que
 > aprender. Es un escenario condicional, no una observación: vea "Cómo leer estos números".
 
 <picture>
@@ -49,7 +49,7 @@ Cuatro cosas que las imágenes no dicen por sí solas:
 | 0,108 y 0,100 | Señales de ordenación de un sistema de memoria privado, **declaradas** en [`data/measurements.json`](data/measurements.json) con fecha de verificación | Reejecutables aquí: el código, la fórmula de puntuación y las muestras de calibración no se publican; que una dispersión de coseno de 0,177 esté en la misma escala que esas puntuaciones no lo establece este repositorio |
 | `1/sqrt(d)` | Exacto para vectores unitarios isótropos independientes | Ley para todo embedder. Los embeddings reales de texto son anisótropos y pueden tener mayor dispersión; si un embedder concreto la tiene es una cuestión empírica que este repositorio no responde |
 
-El cruce con la señal más fuerte es d≈86 (`1/sqrt(86)` redondea a 0,108); con la segunda señal, d=100. Las 384 dimensiones de la
+El cruce con la señal más fuerte es d≈86 (`1/sqrt(86)` se redondea a 0,108); con la segunda señal, d=100. Las 384 dimensiones de la
 segunda ejecución son una configuración probada, no un umbral.
 
 <picture>
@@ -63,8 +63,8 @@ segunda ejecución son una configuración probada, no un umbral.
    disparador Goldilocks a una brecha de un sigma, rederivado desde cero en cada ejecución y fijado por pruebas.
 2. **Una calibración declarada** de un sistema real de ordenación de memoria, con los valores, las unidades, la fuente y la fecha de verificación; la fórmula de puntuación no se publica ([`data/measurements.json`](data/measurements.json)). Es evidencia por declaración, no por
    reejecución.
-3. **Una bibliografía puente** entre dos literaturas que, en una búsqueda fechada (2026-08-01, no reproducible bit a
-   bit), no se citaban: el noisy-TV clásico (aprendizaje por refuerzo) y la instrumentación de la motivación intrínseca
+3. **Una bibliografía puente** entre dos literaturas, hecha en una búsqueda fechada (2026-08-01, no reproducible bit a
+   bit): el noisy-TV clásico (aprendizaje por refuerzo) y la instrumentación de la motivación intrínseca
    de agentes LLM ([`BIBLIOGRAPHY.md`](BIBLIOGRAPHY.md)). La auditoría de ocho sistemas en uso pertenece a
    `noisy-tv-measurement-channel`.
 
@@ -76,7 +76,7 @@ segunda ejecución son una configuración probada, no un umbral.
 | Reproducibilidad | determinista en la precisión publicada (semilla 0, tres decimales); un punto de entrada, `run_all.py` |
 | Pruebas | 16 en `tests/` (valores reproducidos, ley de escala, determinismo, comprobación del código frente a los datos) y 6 en `assets/brand/` (los números dibujados aquí) |
 | Integridad | un `chain_hash` sobre 10 archivos ([`output/hash-chain.md`](output/hash-chain.md)); vea "Integridad" para lo que deja fuera |
-| Prerregistro | predicciones y criterio de decisión, [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md); sellado en la v1.0.0, aún marcado como borrador (DRAFT) |
+| Prerregistro | predicciones y criterio de decisión, [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md); incluido en el sello actual, aún marcado como borrador (DRAFT) |
 | Estado | última versión archivada v1.0.0, DOI de concepto [10.5281/zenodo.21764607](https://doi.org/10.5281/zenodo.21764607); este árbol lleva también correcciones posteriores ([`ERRATA.md`](ERRATA.md)), así que cite el commit para los archivos exactos |
 
 ## Inicio rápido
@@ -135,9 +135,9 @@ prueba, rehace el sello y verifica otra vez. Tras un cambio intencional, ejecút
 | La dispersión calculada es entre vectores independientes, no entre observaciones repetidas de una misma magnitud | El 0,177 es una dispersión de modelo nulo; solo se vuelve error de medición si el propio embedder es ruidoso, lo que uno determinista no es |
 | La brecha fantasma se fija en un sigma por construcción | 0,58 es un ejemplo de sensibilidad, no un comportamiento medido; la media es de cerca de 0,22 |
 | Las dos señales de ordenación y el 0,177 y 0,050 del sistema privado son declarados | El orden "ruido por encima de la señal" depende de que ambos estén en la misma escala, lo que aquí no se muestra |
-| La ley de escala exige isotropía | Los vectores isótropos dentro de un subespacio de k dimensiones tienen dispersión `1/sqrt(k)`, mayor que `1/sqrt(d)`; en otros vectores anisótropos la dispersión puede ser mayor o menor |
+| La ley de escala supone isotropía | Los vectores isótropos dentro de un subespacio de k dimensiones tienen dispersión `1/sqrt(k)`, mayor que `1/sqrt(d)`; en otros vectores anisótropos la dispersión puede ser mayor o menor |
 | Las pruebas fijan los valores declarados | Detectan un cambio accidental de 0,108, 0,100, 0,050 o de la temperatura 0,8; no reproducen la calibración privada que hay detrás. Las pruebas de `assets/brand/` comparan las imágenes con el código que las genera |
-| El prerregistro sigue marcado como borrador (DRAFT) | Su texto hace vinculantes las predicciones al sellarse en la primera versión etiquetada, lo que hizo la v1.0.0; no se especifican tamaños de muestra ni tolerancias |
+| El prerregistro sigue marcado como borrador (DRAFT) | Su texto hace vinculantes las predicciones al sellarse en la primera versión etiquetada, pero el archivo nunca cambió de rótulo; no se especifican tamaños de muestra ni tolerancias |
 | Entorno | El sello actual se generó con Python 3.13.9 ([`output/hash-chain.md`](output/hash-chain.md)); [`requirements.lock`](requirements.lock) es el registro de agosto (numpy 2.4.6). La garantía es repetibilidad con tres decimales, no igualdad bit a bit entre plataformas |
 
 ## Integridad

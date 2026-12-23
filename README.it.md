@@ -5,7 +5,7 @@
   <img alt="noisy-tv-instrumentation: con 32 dimensioni, la dispersione del coseno di vettori casuali (0,177) supera due segnali di ordinamento dichiarati (0,108, 0,100)." src="assets/brand/banner-it-light.svg" width="100%">
 </picture>
 
-**Per vettori unitari casuali indipendenti, la dispersione della similarità coseno è 1/sqrt(d): 0,177 con 32 dimensioni, più dei due segnali di ordinamento dichiarati per il punteggio di memoria di un agente.**
+**Per vettori unitari casuali isotropi e indipendenti, la dispersione della similarità coseno è 1/sqrt(d): 0,177 con 32 dimensioni, più dei due segnali di ordinamento dichiarati per il punteggio di memoria di un agente.**
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
 
@@ -20,10 +20,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** In una simulazione di vettori unitari casuali indipendenti, la dispersione della similarità coseno con 32
+> **Risultato.** In una simulazione di vettori unitari casuali isotropi e indipendenti, la dispersione della similarità coseno con 32
 > dimensioni è **0,177**. Il segnale di ordinamento più forte dichiarato per il punteggio di memoria di un agente privato è
 > **0,108**, che è minore; che i due siano sulla stessa scala non è mostrato qui. Se un trigger di curiosità leggesse un
-> errore di un sigma di quella entità come divario nella copertura, pagherebbe **0,58** del suo massimo senza più nulla da
+> errore di un sigma a 32 dimensioni come divario nella copertura, pagherebbe **0,58** del suo massimo senza più nulla da
 > imparare. È uno scenario condizionale, non un'osservazione: vedi "Come leggere questi numeri".
 
 <picture>
@@ -63,8 +63,7 @@ della seconda esecuzione sono una configurazione provata, non una soglia.
    trigger Goldilocks risponde a un divario di un sigma, riderivato da zero a ogni esecuzione e fissato da test.
 2. **Una calibrazione dichiarata** di un sistema reale di ordinamento della memoria, con i valori, le unità, la fonte e la data di verifica; la formula di punteggio non è pubblicata ([`data/measurements.json`](data/measurements.json)). È evidenza per dichiarazione, non per
    riesecuzione.
-3. **Una bibliografia ponte** tra due letterature che, in una ricerca datata (2026-08-01, non riproducibile bit a bit),
-   non si citavano: il noisy-TV classico (apprendimento per rinforzo) e la strumentazione della motivazione intrinseca
+3. **Una bibliografia ponte** tra due letterature, da una ricerca datata (2026-08-01, non riproducibile bit a bit): il noisy-TV classico (apprendimento per rinforzo) e la strumentazione della motivazione intrinseca
    degli agenti LLM ([`BIBLIOGRAPHY.md`](BIBLIOGRAPHY.md)). L'audit di otto sistemi in uso appartiene a
    `noisy-tv-measurement-channel`.
 
@@ -76,7 +75,7 @@ della seconda esecuzione sono una configurazione provata, non una soglia.
 | Riproducibilità | deterministica alla precisione pubblicata (seme 0, tre decimali); un unico punto d'ingresso, `run_all.py` |
 | Test | 16 in `tests/` (valori riprodotti, legge di scala, determinismo, verifica del codice contro i dati) e 6 in `assets/brand/` (i numeri disegnati qui) |
 | Integrità | un `chain_hash` su 10 file ([`output/hash-chain.md`](output/hash-chain.md)); vedi "Integrità" per ciò che lascia fuori |
-| Pre-registrazione | previsioni e criterio di decisione, [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md); sigillata nella v1.0.0, ancora contrassegnata come bozza (DRAFT) |
+| Pre-registrazione | previsioni e criterio di decisione, [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md); inclusa nel sigillo attuale, ancora contrassegnata come bozza (DRAFT) |
 | Stato | ultima versione archiviata v1.0.0, DOI di concetto [10.5281/zenodo.21764607](https://doi.org/10.5281/zenodo.21764607); questo albero contiene anche correzioni successive ([`ERRATA.md`](ERRATA.md)), quindi cita il commit per i file esatti |
 
 ## Avvio rapido
@@ -135,9 +134,9 @@ esegue i test, rifà il sigillo e verifica di nuovo. Dopo una modifica voluta, e
 | La dispersione calcolata è tra vettori indipendenti, non tra osservazioni ripetute di una stessa grandezza | Lo 0,177 è una dispersione di modello nullo; diventa errore di misura solo se l'embedder stesso è rumoroso, cosa che uno deterministico non è |
 | Il divario fantasma è fissato a un sigma per costruzione | 0,58 è un esempio di sensibilità, non un comportamento misurato; la media è circa 0,22 |
 | I due segnali di ordinamento e lo 0,177 e 0,050 del sistema privato sono dichiarati | L'ordine "rumore sopra il segnale" dipende dal fatto che entrambi siano sulla stessa scala, cosa che qui non è mostrata |
-| La legge di scala richiede isotropia | I vettori isotropi in un sottospazio di k dimensioni hanno dispersione `1/sqrt(k)`, maggiore di `1/sqrt(d)`; per altri vettori anisotropi la dispersione può essere maggiore o minore |
+| La legge di scala presuppone isotropia | I vettori isotropi in un sottospazio di k dimensioni hanno dispersione `1/sqrt(k)`, maggiore di `1/sqrt(d)`; per altri vettori anisotropi la dispersione può essere maggiore o minore |
 | I test fissano i valori dichiarati | Rilevano una modifica accidentale di 0,108, 0,100, 0,050 o della temperatura 0,8; non riproducono la calibrazione privata che c'è dietro. I test di `assets/brand/` confrontano le immagini con il codice che le genera |
-| La pre-registrazione è ancora contrassegnata come bozza (DRAFT) | Il suo testo rende vincolanti le previsioni quando sono sigillate nella prima versione etichettata, cosa che la v1.0.0 ha fatto; dimensioni del campione e tolleranze non sono specificate |
+| La pre-registrazione è ancora contrassegnata come bozza (DRAFT) | Il suo testo rende vincolanti le previsioni quando sono sigillate nella prima versione etichettata, ma l'etichetta del file non è mai cambiata; dimensioni del campione e tolleranze non sono specificate |
 | Ambiente | Il sigillo attuale è stato generato con Python 3.13.9 ([`output/hash-chain.md`](output/hash-chain.md)); [`requirements.lock`](requirements.lock) è il registro di agosto (numpy 2.4.6). La garanzia è ripetibilità a tre decimali, non uguaglianza bit a bit tra piattaforme |
 
 ## Integrità

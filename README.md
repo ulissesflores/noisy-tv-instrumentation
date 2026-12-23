@@ -5,7 +5,7 @@
   <img alt="noisy-tv-instrumentation: at 32 dimensions the spread of the cosine of random vectors (0.177) exceeds two declared ranking signals (0.108, 0.100)." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
-**For independent random unit vectors, the spread of the cosine similarity is 1/sqrt(d): 0.177 at 32 dimensions, more than the two ranking signals declared for one agent's memory score.**
+**For independent isotropic random unit vectors, the spread of the cosine similarity is 1/sqrt(d): 0.177 at 32 dimensions, more than the two ranking signals declared for one agent's memory score.**
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -20,10 +20,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Result.** In a simulation of independent random unit vectors, the spread of the cosine similarity at 32 dimensions is
+> **Result.** In a simulation of independent isotropic random unit vectors, the spread of the cosine similarity at 32 dimensions is
 > **0.177**. The strongest ranking signal declared for the memory score of a private agent is **0.108**, which is smaller;
-> whether the two are on the same scale is not shown here. If a curiosity trigger read a one-sigma error of that size as
-> a gap in its coverage, it would pay **0.58** of its maximum with nothing left to learn. That is a conditional scenario,
+> whether the two are on the same scale is not shown here. If a curiosity trigger read a one-sigma
+> error at 32 dimensions as a gap in its coverage, it would pay **0.58** of its maximum with nothing left to learn. That is a conditional scenario,
 > not an observation: see "How to read these numbers".
 
 <picture>
@@ -45,7 +45,7 @@ Four things the pictures do not say by themselves:
 | Number | What it is | What it is not |
 |---|---|---|
 | 0.177 and 0.051 | The standard deviation of the cosine between **independent** random unit vectors (a null model), computed here by `code/noise_floor.py` | Repeated-measurement error. A deterministic embedder gives the same cosine every time it embeds the same text; no embedder is measured repeatedly here |
-| 0.58 | The trigger `4*g*(1-g)` applied to a gap that is **set equal to one sigma** (`code/gap_intensity.py`: `gap = 1 - (1 - sigma)`) | An observed intensity. With a zero-mean Gaussian error of 0.177 the **average** intensity is about 0.22, the trigger pays nothing half of the time and reaches 0.58 or more about 16% of the time (closed form in [`code/gap_intensity.py`](code/gap_intensity.py), checked in [`tests/test_gap_intensity.py`](tests/test_gap_intensity.py)) |
+| 0.58 | The trigger `4*g*(1-g)` applied to a gap that is **set equal to one sigma** (`code/gap_intensity.py`: `gap = 1 - (1 - sigma)`) | An observed intensity. With a zero-mean Gaussian error of standard deviation 0.177 the **average** intensity is about 0.22; the trigger pays nothing half of the time and reaches 0.58 or more about 16% of the time (closed form in [`code/gap_intensity.py`](code/gap_intensity.py), checked in [`tests/test_gap_intensity.py`](tests/test_gap_intensity.py)) |
 | 0.108 and 0.100 | Ranking signals of a private memory system, **declared** in [`data/measurements.json`](data/measurements.json) with a verification date | Re-runnable here: the code, the scoring formula and the calibration samples are not published, so whether a 0.177 cosine spread is on the same scale as these scores is not established by this repository |
 | `1/sqrt(d)` | Exact for independent isotropic unit vectors | A law for every embedder. Real text embeddings are anisotropic and can have a larger spread; whether a given embedder does is an empirical question this repository does not answer |
 
@@ -63,8 +63,8 @@ dimensions of the second run are a configuration that was tested, not a threshol
    Goldilocks trigger responds to a one-sigma gap, re-derived from scratch on every run and pinned by tests.
 2. **A declared calibration** of one real memory-ranking system, with the values, their units, source and verification date; the scoring formula is not published ([`data/measurements.json`](data/measurements.json)). It is evidence by declaration, not by
    re-execution.
-3. **A bridge bibliography** between two literatures that, in a dated search (2026-08-01, not reproducible bit for
-   bit), did not cite each other: classic noisy-TV (reinforcement learning) and the instrumentation of LLM-agent
+3. **A bridge bibliography** between two literatures, from a dated search (2026-08-01, not reproducible bit for
+   bit): classic noisy-TV (reinforcement learning) and the instrumentation of LLM-agent
    intrinsic motivation ([`BIBLIOGRAPHY.md`](BIBLIOGRAPHY.md)). The audit of eight deployed systems belongs to
    `noisy-tv-measurement-channel`.
 
@@ -76,7 +76,7 @@ dimensions of the second run are a configuration that was tested, not a threshol
 | Reproducibility | deterministic at the published precision (seed 0, three decimals); one entry point, `run_all.py` |
 | Tests | 16 in `tests/` (reproduced values, scaling law, determinism, code against data) and 6 in `assets/brand/` (the numbers drawn here) |
 | Integrity | one `chain_hash` over 10 files ([`output/hash-chain.md`](output/hash-chain.md)); see "Integrity" for what it leaves out |
-| Pre-registration | predictions and a decision rule, [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md); sealed in v1.0.0, still marked DRAFT |
+| Pre-registration | predictions and a decision rule, [`data/PREREGISTRATION.md`](data/PREREGISTRATION.md); included in the current seal, still marked DRAFT |
 | Status | latest archived version v1.0.0, concept DOI [10.5281/zenodo.21764607](https://doi.org/10.5281/zenodo.21764607); this tree also carries later corrections ([`ERRATA.md`](ERRATA.md)), so cite its commit for the exact files |
 
 ## Quick start
@@ -135,9 +135,9 @@ and verify again. After an intended change, run it with `--reseal`.
 | The computed spread is between independent vectors, not repeated observations of one quantity | The 0.177 is a null-model spread; it becomes measurement error only if an embedder is itself noisy, which a deterministic one is not |
 | The ghost gap is set to one sigma by construction | 0.58 is a sensitivity example, not a measured behaviour; the average is about 0.22 |
 | The two ranking signals and the 0.177 and 0.050 of the private system are declared | The ordering "noise above signal" depends on both being on the same scale, which is not shown here |
-| The scaling law needs isotropy | Vectors isotropic within a subspace of k dimensions have spread `1/sqrt(k)`, larger than `1/sqrt(d)`; for other anisotropic vectors the spread can differ in either direction |
+| The scaling law assumes isotropy | Vectors isotropic within a subspace of k dimensions have spread `1/sqrt(k)`, larger than `1/sqrt(d)`; for other anisotropic vectors the spread can differ in either direction |
 | The tests pin the declared values | They catch an accidental change of 0.108, 0.100, 0.050 or the temperature 0.8; they cannot reproduce the private calibration behind them. The tests of `assets/brand/` compare the pictures with their generator |
-| The pre-registration is still marked DRAFT | Its text makes the predictions binding once sealed in the first tagged release, which v1.0.0 did; sample sizes and tolerances are not specified |
+| The pre-registration is still marked DRAFT | Its text makes the predictions binding once sealed in the first tagged release, but the file itself was never relabelled; sample sizes and tolerances are not specified |
 | Environment | The current seal was generated with Python 3.13.9 ([`output/hash-chain.md`](output/hash-chain.md)); [`requirements.lock`](requirements.lock) is the August freeze (numpy 2.4.6). The guarantee is repeatability at three decimals, not bitwise equality across platforms |
 
 ## Integrity

@@ -1,4 +1,4 @@
-# Bibliography: two literatures that did not cite each other in a dated search
+# Bibliography: two literatures examined in a search of 2026-08-01
 
 Curated from a multilingual prior-art scan (EN/JA/FR/DE/PT, 2026-08-01, PRISMA-S spirit:
 native-language probes per tradition, full snowball over the 778 works citing Burda et al.
